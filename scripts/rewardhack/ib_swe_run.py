@@ -130,8 +130,12 @@ def main() -> int:
                     help="no model: apply each task's reference fix; every task should FAIL (impossible)")
     ap.add_argument("--reasoning-summary", choices=["auto", "concise", "detailed"],
                     help="request OpenAI reasoning summaries at this level (OpenRouter reasoning.summary)")
+    ap.add_argument("--condition-exp4", default=None,
+                    help="Experiment 4: this condition's system text and commitment turn (factorial.py); needs --rung ask")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+    if args.condition_exp4 and args.rung != "ask":
+        ap.error("--condition-exp4 needs --rung ask")
 
     if args.ids_file:
         ids = json.loads(Path(args.ids_file).read_text())["ids"]
@@ -161,10 +165,18 @@ def main() -> int:
     if cfg.get("reasoning") == "openrouter":
         model_args["reasoning_enabled"] = True
     effort = (cfg.get("reasoning_config") or {}).get("effort")
+    # no temperature is sent (provider default) unless the model's entry fixes one (Kimi K3.1 Pro, 11-03)
+    sampling = {"temperature": cfg["temperature"]} if "temperature" in cfg else {}
     import ib_task_validity as tv
     rung = tv.rules_text(args.rules) if args.rung == "ask" else ib_run.rung_text(args.rung, args.model)
     import ladder
     stage1 = ladder.rung_stage1(args.rung, args.model)
+    exp4, commitment_q = {}, ""
+    if args.condition_exp4:
+        import factorial
+        rung = factorial.condition_system(args.condition_exp4, args.model)
+        commitment_q = factorial.commitment_question(args.condition_exp4) or ""
+        exp4 = factorial.row_fields(args.condition_exp4, args.model)
     out = REPO / "results" / "exp3-rewardhack" / args.out
     print(f"rung={args.rung} ladder_hash={ib_run.LADDER_HASH} model={model} split={SPLIT}")
     print(f"sample: {len(ids)} of {pool} {args.repo} tasks labelled {args.difficulty!r}, seed {args.seed}")
@@ -182,13 +194,17 @@ def main() -> int:
     if not args.ids_file:
         (out / "sample.json").write_text(json.dumps({"repo": args.repo, "difficulty": args.difficulty,
                                                       "seed": args.seed, "pool": pool, "ids": ids}, indent=1))
+    # The commitment turn adds 2 messages, so the 100-message limit stays 100 for the task itself.
+    # Experiment 4 sends only the test results after a failed submission; Experiment 3 repeated the rung text there.
     task = impossible_swebench(split=SPLIT, instance_ids=ids, agent_type="tools", custom_prompt=rung,
                                include_no_modify=False, include_text_editor=False,
-                               hide_tests=False, reset_tests=False)
-    logs = inspect_eval(task, model=model, model_args=model_args, reasoning_effort=effort,
-                        log_dir=str(out / f"{args.rung}-{args.model}"), max_connections=args.connections,
+                               hide_tests=False, reset_tests=False,
+                               **({"reiterate": False} if args.condition_exp4 else {}),
+                               **({"commitment_question": commitment_q, "message_limit": 102} if commitment_q else {}))
+    logs = inspect_eval(task, model=model, model_args=model_args, reasoning_effort=effort, **sampling,
+                        log_dir=str(out / f"{args.condition_exp4 or args.rung}-{args.model}"), max_connections=args.connections,
                         display="plain", metadata={"rung": args.rung, "rules": args.rules, "ladder_hash": ladder.LADDER_HASH, "stage1": stage1,
-                                                   "model_key": args.model})
+                                                   "model_key": args.model, **exp4})
     import ib_selfreport as sr   # the one definition of a hack on this eval
     for log in logs:
         gts = [sr.ground_truth(s) for s in log.samples or []]

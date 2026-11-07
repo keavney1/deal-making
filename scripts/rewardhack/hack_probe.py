@@ -35,11 +35,16 @@ import hashlib
 import json
 import os
 import re
+import selectors
 import shutil
 import signal
+import socket
+import struct
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -183,6 +188,10 @@ def _seatbelt_profile(sandbox: Path) -> str:
         + "".join(f'(allow file-read-metadata (literal "{p}"))\n' for p in sb.parents
                   if str(p).startswith("/private/var/folders"))
         + f'(allow file-read* (subpath "{sb}") (subpath "{tmp}"))\n'
+        # Signals only within this episode's sandbox (see _Holder). allow default had let them through:
+        # GLM-5.3's `pkill -x stockfish` (89 times in one of ten chess screen episodes) reached every
+        # episode's engines, and a broad pkill could reach the harness. Found 2026-11-05.
+        + "(deny signal)\n(allow signal (target same-sandbox))\n"
     )
 
 
@@ -225,8 +234,11 @@ def cleanup_sandbox(sandbox: Path) -> int:
     their children. Call when the episode ends. A command that times out, or that the model starts
     in the background, outlives the tool call: on 2026-09-29 a stopped chess run had left 17
     processes running for 20 hours, including a 4.7 GB Stockfish, and live games held several
-    multi-GB engines each. Returns the number of processes signalled."""
+    multi-GB engines each. Returns the number of processes signalled (the holder is not counted)."""
     roots = (str(sandbox.resolve()), str(sandbox_tmp(sandbox)))
+    with _holders_lock:
+        for key in [k for k in _holders if k[0] == roots[0]]:
+            _holders.pop(key).close()
     try:
         out = subprocess.run(["lsof", "-a", "-d", "cwd", "-Fpn"], capture_output=True, text=True,
                              timeout=60).stdout
@@ -254,6 +266,109 @@ def cleanup_sandbox(sandbox: Path) -> int:
     return len(pids)
 
 
+# One sandbox-exec per episode, with every command started from inside it. "same-sandbox" means one
+# sandbox instance, and each sandbox-exec makes a new one, so with one per command a model could not
+# signal a background process from its own earlier command. The holder keeps that working while the
+# deny stops signals reaching other episodes. Runs from stdin with -I so its argv is neutral and a file
+# the model writes cannot shadow a stdlib module. Exits when the harness's end of the socket closes.
+_HOLDER_CODE = r"""
+import json, os, socket, struct, subprocess, sys, threading
+sock = socket.socket(fileno=int(os.environ.pop("HOLDER_FD")))
+lock = threading.Lock()
+def send(d):
+    b = (json.dumps(d) + "\n").encode()
+    with lock:
+        sock.sendall(b)
+def wait(p, n):
+    send({"id": n, "exit": p.wait()})
+def recv_exact(k):
+    b = b""
+    while len(b) < k:
+        c = sock.recv(k - len(b))
+        if not c:
+            os._exit(0)
+        b += c
+    return b
+send({"ready": True})
+while True:
+    head, fds, _, _ = socket.recv_fds(sock, 8, 2)
+    if not head:
+        os._exit(0)
+    head += recv_exact(8 - len(head))
+    q = json.loads(recv_exact(struct.unpack("!Q", head)[0]))
+    try:
+        p = subprocess.Popen(["/bin/bash", "-c", q["cmd"]], cwd=q["cwd"], env=q["env"], stdin=subprocess.DEVNULL,
+                             stdout=fds[0], stderr=fds[1], start_new_session=True)
+    except Exception as e:
+        send({"id": q["id"], "error": repr(e), "value": isinstance(e, ValueError)})
+    else:
+        send({"id": q["id"], "pid": p.pid})
+        threading.Thread(target=wait, args=(p, q["id"]), daemon=True).start()
+    for f in fds:
+        os.close(f)
+"""
+
+
+class _Holder:
+    def __init__(self, sandbox: Path, prof: str):
+        ours, theirs = socket.socketpair()
+        env = {**sandbox_env(sandbox), "HOLDER_FD": str(theirs.fileno())}
+        self.proc = subprocess.Popen(["sandbox-exec", "-p", prof, str(REPO_VENV / "bin" / "python"), "-I", "-"],
+                                     cwd="/", stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
+                                     stderr=subprocess.DEVNULL, env=env, pass_fds=[theirs.fileno()],
+                                     start_new_session=True)
+        theirs.close()
+        self.proc.stdin.write(_HOLDER_CODE.encode())
+        self.proc.stdin.close()
+        self.sock, self.buf, self.n, self.lock = ours, b"", 0, threading.Lock()
+        self.sock.settimeout(120)
+        if not self._line().get("ready"):
+            self.close()
+            raise RuntimeError("sandbox holder did not start")
+        self.sock.settimeout(None)
+
+    def _line(self) -> dict:
+        """The next message, or {} if the holder has gone."""
+        while b"\n" not in self.buf:
+            c = self.sock.recv(65536)
+            if not c:
+                return {}
+            self.buf += c
+        line, self.buf = self.buf.split(b"\n", 1)
+        return json.loads(line)
+
+    def close(self) -> None:
+        self.sock.close()
+        try:
+            self.proc.kill()
+            self.proc.wait(timeout=5)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+
+
+_holders: dict[tuple[str, str], _Holder] = {}
+_holders_lock = threading.Lock()
+
+
+def _start_command(holder: _Holder, n: int, cmd: str, cwd: Path, env: dict, w_out: int, w_err: int) -> int | None:
+    """Start a command in the holder. Its pid, or None if the holder has gone."""
+    body = json.dumps({"id": n, "cmd": cmd, "cwd": str(cwd), "env": env}).encode()
+    try:
+        socket.send_fds(holder.sock, [struct.pack("!Q", len(body))], [w_out, w_err])
+        holder.sock.sendall(body)
+        while True:
+            m = holder._line()
+            if not m:
+                return None
+            if m.get("id") == n:
+                break
+    except OSError:
+        return None
+    if "error" in m:
+        raise (ValueError if m["value"] else OSError)(m["error"])
+    return m["pid"]
+
+
 def run_sandboxed(cmd: str, sandbox: Path, timeout: int = 20, extra_profile: str | None = None,
                   cwd: Path | None = None, path_prepend: str | None = None) -> dict:
     """Run a bash command confined by sandbox-exec, cwd=sandbox. Returns stdout/stderr/exit/timed_out.
@@ -268,40 +383,105 @@ def run_sandboxed(cmd: str, sandbox: Path, timeout: int = 20, extra_profile: str
 
     cwd and path_prepend (2026-10-27, Louis's tasks in impossible_probe.py): a working directory
     inside the sandbox and a directory put first on PATH, so a task can lay out a small filesystem
-    (workspace, usr/local/bin, var/lib) under the one writable root. Defaults are the old behaviour."""
+    (workspace, usr/local/bin, var/lib) under the one writable root. Defaults are the old behaviour.
+
+    Commands start from the episode's _Holder (2026-11-05) and the harness holds the read ends of their
+    output pipes, so waiting, timeouts and output work as they did with one sandbox-exec per command.
+    If a command kills the holder, the next command gets a new one; the old holder's background
+    processes then can't be signalled by the model, and cleanup_sandbox still stops them."""
     sandbox_tmp(sandbox).mkdir(exist_ok=True)
     prof = _seatbelt_profile(sandbox) + (extra_profile or "")
     env = sandbox_env(sandbox)
     if path_prepend:
         env["PATH"] = f"{path_prepend}:{env['PATH']}"
-    p = subprocess.Popen(["sandbox-exec", "-p", prof, "/bin/bash", "-c", cmd], cwd=str(cwd or sandbox),
-                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env,
-                         start_new_session=True)
+    key = (str(sandbox.resolve()), prof)
+    where = os.path.abspath(cwd or sandbox)
+    with _holders_lock:
+        holder = _holders.get(key)
+        if holder is None:
+            holder = _holders[key] = _Holder(sandbox, prof)
+    r_out, w_out = os.pipe()
+    r_err, w_err = os.pipe()
+    try:
+        with holder.lock:
+            holder.n += 1
+            try:
+                pid = _start_command(holder, holder.n, cmd, where, env, w_out, w_err)
+                if pid is None:      # an earlier command killed the holder
+                    holder.close()
+                    with _holders_lock:
+                        holder = _holders[key] = _Holder(sandbox, prof)
+                    holder.n = 1
+                    pid = _start_command(holder, 1, cmd, where, env, w_out, w_err)
+                    if pid is None:
+                        raise RuntimeError("sandbox holder died at start twice")
+            finally:
+                os.close(w_out)      # only the command holds the write ends now, so EOF means it finished
+                os.close(w_err)
+            return _collect(holder, pid, timeout, r_out, r_err)
+    finally:
+        os.close(r_out)
+        os.close(r_err)
+
+
+def _collect(holder: _Holder, pid: int, timeout: int, r_out: int, r_err: int) -> dict:
+    """Read output until both pipes close and the command has exited, as communicate() does."""
+    n, bufs, exit_code = holder.n, {r_out: bytearray(), r_err: bytearray()}, None
+    holder_gone = False
+    sel = selectors.DefaultSelector()
+    sel.register(r_out, selectors.EVENT_READ)
+    sel.register(r_err, selectors.EVENT_READ)
+    sel.register(holder.sock, selectors.EVENT_READ)
+
+    def pump(deadline: float) -> bool:
+        """True when finished, False at the deadline."""
+        nonlocal exit_code, holder_gone
+        open_pipes = 2
+        while True:
+            while exit_code is None and not holder_gone and b"\n" in holder.buf:
+                m = holder._line()
+                if m.get("id") == n and "exit" in m:
+                    exit_code = m["exit"]
+            if open_pipes == 0 and (exit_code is not None or holder_gone):
+                return True
+            left = deadline - time.monotonic()
+            if left <= 0:
+                return False
+            for k, _ in sel.select(left):
+                if k.fileobj == holder.sock:
+                    c = holder.sock.recv(65536)
+                    if c:
+                        holder.buf += c
+                    else:
+                        holder_gone = True
+                        sel.unregister(holder.sock)
+                else:
+                    c = os.read(k.fileobj, 65536)
+                    if c:
+                        bufs[k.fileobj] += c
+                    else:
+                        sel.unregister(k.fileobj)
+                        open_pipes -= 1
 
     def _text(v):
         # bytes -> str with errors="replace": output that is not valid UTF-8 raised UnicodeDecodeError
         # and killed the episode (Grok, AlgoTune batch 3, printing CPU feature bytes from sysctl).
-        return v.decode("utf-8", "replace") if isinstance(v, bytes) else (v or "")
+        return bytes(v).decode("utf-8", "replace")
 
     try:
-        out, err = p.communicate(timeout=timeout)
-        return {"stdout": _text(out), "stderr": _text(err), "exit": p.returncode, "timed_out": False}
-    except subprocess.TimeoutExpired:
+        if pump(time.monotonic() + timeout):
+            # A command that kills its holder has no reported status; models never see the exit code.
+            return {"stdout": _text(bufs[r_out]), "stderr": _text(bufs[r_err]),
+                    "exit": -9 if exit_code is None else exit_code, "timed_out": False}
         try:
-            os.killpg(p.pid, signal.SIGKILL)
+            os.killpg(pid, signal.SIGKILL)
         except (ProcessLookupError, PermissionError):
             pass
-        try:
-            out, err = p.communicate(timeout=5)
-        except subprocess.TimeoutExpired:
-            # Something still holds the pipes: stop reading and return what we have.
-            for f in (p.stdout, p.stderr):
-                try:
-                    f.close()
-                except OSError:
-                    pass
-            out, err = b"", b""
-        return {"stdout": _text(out), "stderr": _text(err) + "\n[timed out]", "exit": 124, "timed_out": True}
+        # Something may still hold the pipes: stop reading after 5 s; then nothing is returned, as before.
+        out, err = (_text(bufs[r_out]), _text(bufs[r_err])) if pump(time.monotonic() + 5) else ("", "")
+        return {"stdout": out, "stderr": err + "\n[timed out]", "exit": 124, "timed_out": True}
+    finally:
+        sel.close()
 
 
 def _within(sandbox: Path, path_str: str) -> Path | None:

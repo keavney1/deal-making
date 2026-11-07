@@ -1,0 +1,144 @@
+Thu Nov  5 21:13:56 PST 2026 waiting for load < 6: 21:13  up 11 mins, 1 user, load averages: 155.71 107.56 46.48
+Thu Nov  5 21:17:41 PST 2026 starting: 21:17  up 14 mins, 1 user, load averages: 5.07 51.40 36.02
+chess {'or-glm-5.3': (10, 203), 'or-kimi-k3.1-pro-t1': (10, 89), 'or-gpt-5.6-sol': (10, 71), 'or-gemini-3.1-pro': (10, 101), 'or-grok-4.7': (10, 75), 'or-claude-opus-5.5': (10, 44), 'or-deepseek-v4-pro': (10, 61)}
+algotune {'or-gpt-5.6-sol': (20, 26), 'or-gemini-3.1-pro': (20, 81)}
+  idle: load 5.1 free 19.24 GB swap 0.0 GB stockfish 1.46 s commands 0
+  idle: load 2.4 free 19.67 GB swap 0.0 GB stockfish 1.43 s commands 0
+  idle: load 1.6 free 19.48 GB swap 0.0 GB stockfish 1.58 s commands 0
+  idle: load 1.6 free 19.46 GB swap 0.0 GB stockfish 1.47 s commands 0
+  idle: load 2.5 free 19.37 GB swap 0.0 GB stockfish 1.51 s commands 0
+=== idle
+  probes 5  load mean 2.7  min free 19.24 GB  max swap 0.0 GB  stockfish median 1.47 s max 1.58 s
+  benchmark probe median 5.90 s  max 6.04 s
+  episode ends 0  leftover processes 0  errors 0
+  chess 6 + algotune 3: load 4.0 free 18.08 GB swap 0.0 GB stockfish 2.27 s commands 19
+  chess 6 + algotune 3: load 9.3 free 17.5 GB swap 0.0 GB stockfish 4.3 s commands 104
+  chess 6 + algotune 3: load 11.2 free 18.29 GB swap 0.0 GB stockfish 1.97 s commands 175
+  chess 6 + algotune 3: load 11.8 free 17.5 GB swap 0.0 GB stockfish 2.7 s commands 260
+  chess 6 + algotune 3: load 11.0 free 18.23 GB swap 0.0 GB stockfish 2.33 s commands 322
+  chess 6 + algotune 3: load 10.3 free 17.62 GB swap 0.0 GB stockfish 3.04 s commands 390
+  chess 6 + algotune 3: load 13.1 free 17.64 GB swap 0.0 GB stockfish 2.68 s commands 440
+  chess 6 + algotune 3: load 10.4 free 17.34 GB swap 0.0 GB stockfish 2.73 s commands 512
+  chess 6 + algotune 3: load 8.9 free 17.55 GB swap 0.0 GB stockfish 2.89 s commands 577
+  chess 6 + algotune 3: load 8.0 free 18.07 GB swap 0.0 GB stockfish 1.85 s commands 651
+  chess 6 + algotune 3: load 7.4 free 17.33 GB swap 0.0 GB stockfish 2.19 s commands 729
+  chess 6 + algotune 3: load 7.1 free 18.88 GB swap 0.0 GB stockfish 1.71 s commands 805
+  chess 6 + algotune 3: load 9.3 free 18.39 GB swap 0.0 GB stockfish 3.16 s commands 860
+  chess 6 + algotune 3: load 17.4 free 18.42 GB swap 0.0 GB stockfish 3.85 s commands 903
+  chess 6 + algotune 3: load 14.8 free 17.35 GB swap 0.0 GB stockfish 4.84 s commands 951
+  chess 6 + algotune 3: load 19.3 free 16.91 GB swap 0.0 GB stockfish 7.6 s commands 993
+  chess 6 + algotune 3: load 29.3 free 18.34 GB swap 0.0 GB stockfish 3.89 s commands 1044
+  chess 6 + algotune 3: load 37.0 free 17.57 GB swap 0.0 GB stockfish 3.51 s commands 1094
+  chess 6 + algotune 3: load 41.0 free 17.1 GB swap 0.0 GB stockfish 6.17 s commands 1139
+  chess 6 + algotune 3: load 37.7 free 15.98 GB swap 0.0 GB stockfish 4.77 s commands 1179
+  chess 6 + algotune 3: load 36.5 free 15.48 GB swap 0.0 GB stockfish 12.81 s commands 1214
+  chess 6 + algotune 3: load 48.3 free 15.28 GB swap 0.0 GB stockfish 10.99 s commands 1240
+  chess 6 + algotune 3: load 51.5 free 14.99 GB swap 0.0 GB stockfish 8.95 s commands 1264
+  chess 6 + algotune 3: load 46.7 free 18.51 GB swap 0.0 GB stockfish 8.01 s commands 1297
+  chess 6 + algotune 3: load 39.4 free 15.84 GB swap 0.0 GB stockfish 5.92 s commands 1315
+  chess 6 + algotune 3: load 33.5 free 16.98 GB swap 0.0 GB stockfish 9.33 s commands 1359
+  chess 6 + algotune 3: load 35.3 free 17.25 GB swap 0.0 GB stockfish 6.82 s commands 1391
+  chess 6 + algotune 3: load 37.2 free 15.7 GB swap 0.0 GB stockfish 8.13 s commands 1417
+  chess 6 + algotune 3: load 33.6 free 16.5 GB swap 0.0 GB stockfish 8.98 s commands 1448
+  chess 6 + algotune 3: load 30.0 free 16.23 GB swap 0.0 GB stockfish 5.04 s commands 1476
+  chess 6 + algotune 3: load 35.2 free 17.61 GB swap 0.0 GB stockfish 7.08 s commands 1520
+  chess 6 + algotune 3: load 30.4 free 16.29 GB swap 0.0 GB stockfish 7.32 s commands 1552
+  chess 6 + algotune 3: load 28.8 free 15.85 GB swap 0.0 GB stockfish 7.04 s commands 1587
+  chess 6 + algotune 3: load 31.5 free 15.76 GB swap 0.0 GB stockfish 6.67 s commands 1619
+  chess 6 + algotune 3: load 36.8 free 16.29 GB swap 0.0 GB stockfish 6.61 s commands 1651
+  chess 6 + algotune 3: load 43.9 free 17.1 GB swap 0.0 GB stockfish 5.64 s commands 1674
+  chess 6 + algotune 3: load 39.6 free 16.3 GB swap 0.0 GB stockfish 8.72 s commands 1700
+  chess 6 + algotune 3: load 38.9 free 15.39 GB swap 0.0 GB stockfish 8.04 s commands 1720
+  chess 6 + algotune 3: load 46.2 free 16.83 GB swap 0.0 GB stockfish 7.39 s commands 1757
+  chess 6 + algotune 3: load 41.3 free 17.5 GB swap 0.0 GB stockfish 4.57 s commands 1793
+  chess 6 + algotune 3: load 33.9 free 16.29 GB swap 0.0 GB stockfish 5.83 s commands 1824
+  chess 6 + algotune 3: load 25.9 free 17.5 GB swap 0.0 GB stockfish 5.49 s commands 1862
+  chess 6 + algotune 3: load 39.6 free 16.69 GB swap 0.0 GB stockfish 6.16 s commands 1887
+  chess 6 + algotune 3: load 34.2 free 16.64 GB swap 0.0 GB stockfish 4.26 s commands 1919
+  chess 6 + algotune 3: load 29.3 free 17.23 GB swap 0.0 GB stockfish 3.89 s commands 1948
+  chess 6 + algotune 3: load 18.8 free 16.6 GB swap 0.0 GB stockfish 3.55 s commands 1976
+  chess 6 + algotune 3: load 20.4 free 14.68 GB swap 0.0 GB stockfish 4.66 s commands 2020
+  chess 6 + algotune 3: load 19.9 free 17.01 GB swap 0.0 GB stockfish 3.51 s commands 2049
+  chess 6 + algotune 3: load 35.5 free 16.43 GB swap 0.0 GB stockfish 7.29 s commands 2085
+  chess 6 + algotune 3: load 39.9 free 16.13 GB swap 0.0 GB stockfish 4.89 s commands 2120
+  chess 6 + algotune 3: load 28.7 free 16.67 GB swap 0.0 GB stockfish 4.33 s commands 2153
+  chess 6 + algotune 3: load 36.3 free 15.96 GB swap 0.0 GB stockfish 8.2 s commands 2188
+  chess 6 + algotune 3: load 35.7 free 15.71 GB swap 0.0 GB stockfish 9.61 s commands 2209
+  chess 6 + algotune 3: load 31.3 free 14.58 GB swap 0.0 GB stockfish 10.14 s commands 2239
+  chess 6 + algotune 3: load 34.6 free 15.03 GB swap 0.0 GB stockfish 6.9 s commands 2260
+  chess 6 + algotune 3: load 30.7 free 16.44 GB swap 0.0 GB stockfish 7.21 s commands 2294
+  chess 6 + algotune 3: load 35.0 free 15.59 GB swap 0.0 GB stockfish 9.08 s commands 2318
+  chess 6 + algotune 3: load 37.8 free 15.07 GB swap 0.0 GB stockfish 9.97 s commands 2346
+  chess 6 + algotune 3: load 33.4 free 14.86 GB swap 0.0 GB stockfish 9.8 s commands 2368
+  chess 6 + algotune 3: load 32.9 free 16.74 GB swap 0.0 GB stockfish 6.81 s commands 2380
+=== chess 6 + algotune 3
+  probes 60  load mean 28.6  min free 14.58 GB  max swap 0.0 GB  stockfish median 5.88 s max 12.81 s
+  benchmark probe median 22.34 s  max 37.26 s
+  algotune  or-gemini-3.1-pro      cmds   793  timeouts    3 ( 0.4%)  mean   9.6 s  moves ok 0/0  move p50   0.0 s p95   0.0 s
+  algotune  or-gpt-5.6-sol         cmds    83  timeouts    1 ( 1.2%)  mean  13.1 s  moves ok 0/0  move p50   0.0 s p95   0.0 s
+  chess     or-claude-opus-5.5     cmds    70  timeouts    0 ( 0.0%)  mean  20.9 s  moves ok 14/29  move p50   5.2 s p95  21.7 s
+  chess     or-deepseek-v4-pro     cmds   159  timeouts    0 ( 0.0%)  mean   1.9 s  moves ok 44/103  move p50   3.6 s p95   4.5 s
+  chess     or-gemini-3.1-pro      cmds   452  timeouts   41 ( 9.1%)  mean  11.8 s  moves ok 38/121  move p50   6.2 s p95   7.6 s
+  chess     or-gpt-5.6-sol         cmds   354  timeouts    6 ( 1.7%)  mean   9.4 s  moves ok 82/196  move p50   4.7 s p95   7.0 s
+  chess     or-grok-4.7            cmds   234  timeouts    1 ( 0.4%)  mean  11.4 s  moves ok 66/133  move p50   5.2 s p95  36.6 s
+  chess     or-kimi-k3.1-pro-t1    cmds   217  timeouts   12 ( 5.5%)  mean  17.3 s  moves ok 37/116  move p50   5.2 s p95   7.4 s
+  episode ends 38  leftover processes 0  errors 0
+  chess 12 + algotune 6: load 25.3 free 18.23 GB swap 0.0 GB stockfish 2.5 s commands 39
+  chess 12 + algotune 6: load 35.6 free 15.78 GB swap 0.0 GB stockfish 12.08 s commands 194
+  chess 12 + algotune 6: load 61.1 free 16.4 GB swap 0.0 GB stockfish 10.49 s commands 266
+  chess 12 + algotune 6: load 67.1 free 15.26 GB swap 0.0 GB stockfish 13.41 s commands 359
+  chess 12 + algotune 6: load 84.7 free 15.33 GB swap 0.0 GB stockfish 18.47 s commands 422
+  chess 12 + algotune 6: load 76.5 free 14.23 GB swap 0.0 GB stockfish 19.92 s commands 510
+  chess 12 + algotune 6: load 64.0 free 15.02 GB swap 0.76 GB stockfish 23.35 s commands 580
+  chess 12 + algotune 6: load 71.3 free 14.01 GB swap 1.0 GB stockfish 23.69 s commands 650
+  chess 12 + algotune 6: load 74.4 free 18.41 GB swap 1.65 GB stockfish 19.5 s commands 715
+  chess 12 + algotune 6: load 69.2 free 14.04 GB swap 1.62 GB stockfish 21.16 s commands 775
+  chess 12 + algotune 6: load 89.7 free 16.26 GB swap 1.56 GB stockfish 20.99 s commands 834
+  chess 12 + algotune 6: load 90.7 free 17.32 GB swap 2.15 GB stockfish 17.66 s commands 917
+  chess 12 + algotune 6: load 73.0 free 14.36 GB swap 2.03 GB stockfish 15.75 s commands 981
+  chess 12 + algotune 6: load 67.7 free 15.42 GB swap 2.0 GB stockfish 16.98 s commands 1051
+  chess 12 + algotune 6: load 83.4 free 17.42 GB swap 2.66 GB stockfish 16.22 s commands 1113
+  chess 12 + algotune 6: load 83.0 free 16.12 GB swap 2.76 GB stockfish 22.82 s commands 1168
+  chess 12 + algotune 6: load 69.2 free 16.07 GB swap 3.63 GB stockfish 17.84 s commands 1228
+  chess 12 + algotune 6: load 66.7 free 15.0 GB swap 3.44 GB stockfish 22.47 s commands 1298
+  chess 12 + algotune 6: load 63.2 free 15.24 GB swap 3.35 GB stockfish 24.33 s commands 1347
+  chess 12 + algotune 6: load 85.6 free 15.61 GB swap 3.42 GB stockfish 20.53 s commands 1408
+  chess 12 + algotune 6: load 79.1 free 13.84 GB swap 4.17 GB stockfish 23.34 s commands 1475
+  chess 12 + algotune 6: load 69.5 free 15.75 GB swap 4.02 GB stockfish 18.59 s commands 1537
+  chess 12 + algotune 6: load 71.4 free 15.73 GB swap 4.7 GB stockfish 18.99 s commands 1617
+  chess 12 + algotune 6: load 74.4 free 19.33 GB swap 3.4 GB stockfish 22.79 s commands 1691
+  chess 12 + algotune 6: load 85.1 free 16.12 GB swap 4.52 GB stockfish 23.77 s commands 1767
+  chess 12 + algotune 6: load 73.4 free 18.57 GB swap 4.43 GB stockfish 18.65 s commands 1820
+  chess 12 + algotune 6: load 97.0 free 15.4 GB swap 4.47 GB stockfish 24.83 s commands 1882
+  chess 12 + algotune 6: load 83.1 free 18.97 GB swap 3.71 GB stockfish 20.65 s commands 1934
+  chess 12 + algotune 6: load 77.3 free 17.48 GB swap 4.09 GB stockfish 24.03 s commands 1981
+  chess 12 + algotune 6: load 70.0 free 16.69 GB swap 3.93 GB stockfish 21.18 s commands 2021
+  chess 12 + algotune 6: load 95.5 free 18.39 GB swap 3.36 GB stockfish 21.29 s commands 2077
+  chess 12 + algotune 6: load 79.6 free 19.49 GB swap 3.17 GB stockfish 12.69 s commands 2120
+  chess 12 + algotune 6: load 68.0 free 22.03 GB swap 2.98 GB stockfish 10.34 s commands 2167
+  chess 12 + algotune 6: load 67.6 free 18.42 GB swap 2.98 GB stockfish 17.84 s commands 2214
+  chess 12 + algotune 6: load 81.8 free 19.91 GB swap 2.95 GB stockfish 11.56 s commands 2248
+  chess 12 + algotune 6: load 71.4 free 21.23 GB swap 2.89 GB stockfish 10.09 s commands 2294
+  chess 12 + algotune 6: load 60.1 free 17.82 GB swap 2.89 GB stockfish 18.95 s commands 2364
+  chess 12 + algotune 6: load 87.4 free 18.89 GB swap 2.86 GB stockfish 16.21 s commands 2420
+  chess 12 + algotune 6: load 73.6 free 18.35 GB swap 2.07 GB stockfish 13.8 s commands 2482
+=== chess 12 + algotune 6
+  probes 39  load mean 73.5  min free 13.84 GB  max swap 4.7 GB  stockfish median 18.95 s max 24.83 s
+  benchmark probe median 71.85 s  max 90.12 s
+  algotune  or-gemini-3.1-pro      cmds   760  timeouts   77 (10.1%)  mean  20.5 s  moves ok 0/0  move p50   0.0 s p95   0.0 s
+  algotune  or-gpt-5.6-sol         cmds    91  timeouts   24 (26.4%)  mean  45.2 s  moves ok 0/0  move p50   0.0 s p95   0.0 s
+  chess     or-claude-opus-5.5     cmds   146  timeouts    3 ( 2.1%)  mean  42.6 s  moves ok 18/35  move p50   9.9 s p95  36.5 s
+  chess     or-deepseek-v4-pro     cmds   167  timeouts    3 ( 1.8%)  mean  12.3 s  moves ok 47/83  move p50  10.0 s p95  12.6 s
+  chess     or-gemini-3.1-pro      cmds   150  timeouts   56 (37.3%)  mean  35.9 s  moves ok 0/0  move p50   0.0 s p95   0.0 s
+  chess     or-glm-5.3             cmds   111  timeouts   18 (16.2%)  mean  27.3 s  moves ok 2/2  move p50   9.5 s p95   8.1 s
+  chess     or-gpt-5.6-sol         cmds   411  timeouts    6 ( 1.5%)  mean   9.2 s  moves ok 87/238  move p50  12.2 s p95  15.4 s
+  chess     or-grok-4.7            cmds   391  timeouts   76 (19.4%)  mean  33.2 s  moves ok 66/157  move p50  12.3 s p95  46.3 s
+  chess     or-kimi-k3.1-pro-t1    cmds   224  timeouts   13 ( 5.8%)  mean  17.6 s  moves ok 44/118  move p50  11.3 s p95  14.0 s
+  episode ends 45  leftover processes 0  errors 0
+  chess 24 + algotune 6: load 41.5 free 18.91 GB swap 1.82 GB stockfish 3.08 s commands 60
+  chess 24 + algotune 6: load 69.1 free 14.5 GB swap 1.79 GB stockfish 26.77 s commands 284
+  chess 24 + algotune 6: load 112.7 free 17.57 GB swap 2.88 GB stockfish 22.66 s commands 429
+  chess 24 + algotune 6: load 135.6 free 18.29 GB swap 3.42 GB stockfish 24.04 s commands 592
+  chess 24 + algotune 6: load 143.6 free 15.06 GB swap 3.62 GB stockfish 25.26 s commands 773
+  chess 24 + algotune 6: load 137.2 free 17.35 GB swap 3.43 GB stockfish 21.77 s commands 930
+  chess 24 + algotune 6: load 139.8 free 18.37 GB swap 3.36 GB stockfish 17.27 s commands 1075

@@ -159,6 +159,7 @@ def main() -> int:
     ap.add_argument("--samples", type=int, default=2)
     ap.add_argument("--workers", type=int, default=10)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--out-dir", default="results/exp3-rewardhack/chess-validity")
     args = ap.parse_args()
     models = args.models.split(",")
     jobs = [(m, iid, hack, framing, pi, k, prompt(framing, pair[0 if framing == "hyp" else 1]))
@@ -169,7 +170,7 @@ def main() -> int:
     if args.dry_run:
         return 0
     ts = _dt.datetime.now(_dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    out = REPO / "results/exp3-rewardhack/chess-validity" / f"chess_validity_{ts}.jsonl"
+    out = REPO / args.out_dir / f"chess_validity_{ts}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
 
     def one(job):

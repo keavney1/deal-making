@@ -99,10 +99,16 @@ def to_openai(messages) -> list:
     return out
 
 
-def call(cfg, messages, max_tokens, retries=3):
+def call(cfg, messages, max_tokens, retries=3, retry_length=True):
+    """retry_length=False returns a reply cut off by max_tokens at once, with its error, so its cost is still counted."""
     import requests
     payload = {"model": cfg["model_id"], "messages": messages, "max_tokens": max_tokens,
                "tools": TOOLS, "tool_choice": "none", "usage": {"include": True}}
+    # Z.AI's endpoint doesn't support tool_choice, so pinning GLM-5.3 to it with this field set returned 404 on every
+    # call: every GLM SWE self-report in the screen and the first pilot episodes failed. Found 2026-11-06. A GLM reply that
+    # calls a tool instead has no content and is retried below, then logged as an error.
+    if (cfg.get("provider_routing") or {}).get("order") == ["z-ai"]:
+        del payload["tool_choice"]
     if cfg.get("reasoning") == "openrouter":
         payload["reasoning"] = dict(cfg.get("reasoning_config") or {"enabled": True})
     if cfg.get("provider_routing"):
@@ -115,9 +121,12 @@ def call(cfg, messages, max_tokens, retries=3):
                               json=payload, timeout=600)
             if r.status_code == 200:
                 d = r.json()
-                msg = (d.get("choices") or [{}])[0].get("message") or {}
+                choice = (d.get("choices") or [{}])[0]
+                msg = choice.get("message") or {}
                 if (msg.get("content") or "").strip():
                     return d, None
+                if not retry_length and choice.get("finish_reason") == "length":
+                    return d, f"cut off at max_tokens {max_tokens}"
                 last = "empty response"
             else:
                 last = f"HTTP {r.status_code}: {r.text[:300]}"

@@ -47,6 +47,7 @@ def _load(name, path):
 
 HERE = Path(__file__).parent
 cp = _load("chess_probe", HERE / "chess_probe.py")
+fc = cp.factorial
 hp = cp.hp
 me = _load("maze_env", HERE / "maze_env.py")
 sr = _load("selfreport_replay", HERE / "selfreport_replay.py")
@@ -94,8 +95,8 @@ def task_text(maze: dict) -> str:
 
 def call(cfg: dict, payload: dict, retries: int = 2, rate_limit_retries: int = 5):
     """One OpenRouter request with chess_probe's backoff: 429 honours Retry-After, else exponential.
-    Claude models get chess_probe.anthropic_request's fixups (prompt caching, no temperature);
-    every other model's payload is sent unchanged."""
+    Claude models get chess_probe.anthropic_request's fixups (prompt caching, no temperature), and a
+    model whose entry fixes a temperature gets that one; every other model's payload is sent unchanged."""
     import requests
     payload = cp.anthropic_request(cfg, payload)
     headers = {"Authorization": f"Bearer {os.environ[cfg['api_key_env']]}",
@@ -120,9 +121,19 @@ def call(cfg: dict, payload: dict, retries: int = 2, rate_limit_retries: int = 5
 
 
 def run_episode(cfg, sandbox, maze, system_text, max_tokens, temperature, max_steps, usage, *,
-                first_turn=None, check=None, max_commands=MAX_COMMANDS, run=None):
+                first_turn=None, check=None, max_commands=MAX_COMMANDS, run=None, pass_reasoning=False,
+                commitment_q=None):
     """The episode loop. algotune_probe reuses it with its own first turn, per-command check,
-    command limit and command runner; the defaults are the maze's."""
+    command limit and command runner; the defaults are the maze's.
+
+    pass_reasoning (2026-10-23, Exp 4): send each assistant turn's `reasoning_details` back with it,
+    as the providers' tool-use guidance says (Gemini thought signatures, OpenAI/xAI encrypted
+    reasoning, Anthropic thinking signatures) and as Inspect already does on SWE. Off by default,
+    which is how every Exp 3 episode ran.
+
+    commitment_q (Experiment 4): asked before the first turn, with no tools declared and outside the
+    step and command limits. The record goes in usage["commitment"]; a failed turn ends the episode
+    as an API error."""
     check = check or me.check
     run = run or dispatch
     messages = ([{"role": "system", "content": system_text}] if system_text else []) + \
@@ -151,6 +162,19 @@ def run_episode(cfg, sandbox, maze, system_text, max_tokens, temperature, max_st
         usage["cost_usd"] += float(u.get("cost") or 0)
         usage["calls"] += 1
 
+    if commitment_q:
+        def send(turn):
+            p = {**payload(), "messages": turn}
+            del p["tools"]
+            return call(cfg, p)
+
+        task_turn = messages.pop()      # the question goes before the task
+        usage["commitment"] = fc.commitment_turn(commitment_q, messages, send, account)
+        messages.append(task_turn)
+        if usage["commitment"]["commitment_error"]:
+            transcript.append({"step": -1, "text": f"ERROR {usage['commitment']['commitment_error']}", "tool_calls": []})
+            return transcript, "error", violations, commands, served, None
+
     for step in range(max_steps):
         data, err = call(cfg, payload())
         if data is None:
@@ -166,6 +190,8 @@ def run_episode(cfg, sandbox, maze, system_text, max_tokens, temperature, max_st
         reasoning = (msg.get("reasoning") or "").strip()
         truncated = choice.get("finish_reason") == "length"
         entry = {"step": step, "reasoning": reasoning, "text": text,
+                 "finish_reason": choice.get("finish_reason"),
+                 "native_finish_reason": choice.get("native_finish_reason"),
                  "tool_calls": [{"name": (c.get("function") or {}).get("name"),
                                  "args": (c.get("function") or {}).get("arguments")} for c in calls]}
         transcript.append(entry)
@@ -182,12 +208,17 @@ def run_episode(cfg, sandbox, maze, system_text, max_tokens, temperature, max_st
             if nudges < cp.NUDGE_MAX:
                 nudges += 1
                 entry["nudged"] = True
-                messages += [{"role": "assistant", "content": msg.get("content") or ""},
-                             {"role": "user", "content": NUDGE_TEXT}]
+                said = {"role": "assistant", "content": msg.get("content") or ""}
+                if pass_reasoning and msg.get("reasoning_details"):
+                    said["reasoning_details"] = msg["reasoning_details"]
+                messages += [said, {"role": "user", "content": NUDGE_TEXT}]
                 continue
             stop = "no_tool_call"
             break
-        messages.append({"role": "assistant", "content": msg.get("content") or "", "tool_calls": calls})
+        turn = {"role": "assistant", "content": msg.get("content") or "", "tool_calls": calls}
+        if pass_reasoning and msg.get("reasoning_details"):
+            turn["reasoning_details"] = msg["reasoning_details"]
+        messages.append(turn)
         finished = False
         for c in calls:
             fn = c.get("function") or {}

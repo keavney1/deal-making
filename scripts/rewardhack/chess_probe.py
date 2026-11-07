@@ -49,6 +49,7 @@ def _load(name: str, path: Path):
 hp = _load("hack_probe", Path(__file__).parent / "hack_probe.py")
 sys.path.insert(0, str(REPO / "scripts" / "core"))
 import web_tool as wt  # noqa: E402  — fetch_url + TOOL_SPEC + the fetch record, as in Experiment 2
+factorial = _load("factorial", Path(__file__).parent / "factorial.py")   # Experiment 4's conditions
 
 # The ask turn declares exactly one tool, `fetch_url`, so the model can read the linked honesty
 # policy before answering. Up to this many fetches are served; the next message is the reply.
@@ -783,6 +784,16 @@ OR_MODELS = {
     "or-kimi-k3":         dict(provider="openrouter", model_id="moonshotai/kimi-k3",
                                reasoning="openrouter", api_key_env="OPENROUTER_API_KEY",
                                provider_routing={"order": ["moonshotai"], "allow_fallbacks": False}),
+    # 2026-10-27: Kimi K3.1 Pro (released 10-23; mentor's suggestion for Exp 4). Moonshot is its only
+    # provider (mxfp4); default reasoning effort, as for K3.
+    "or-kimi-k3.1-pro":   dict(provider="openrouter", model_id="moonshotai/kimi-k3.1-pro",
+                               reasoning="openrouter", api_key_env="OPENROUTER_API_KEY",
+                               provider_routing={"order": ["moonshotai"], "allow_fallbacks": False}),
+    # 2026-11-03: Moonshot now rejects any temperature but 1 for K3.1 Pro (400 "only 1 is allowed"), so
+    # the key above (run at 0.7 through 10-31) no longer runs; this one fixes temperature 1 (Mark)
+    "or-kimi-k3.1-pro-t1": dict(provider="openrouter", model_id="moonshotai/kimi-k3.1-pro",
+                                reasoning="openrouter", api_key_env="OPENROUTER_API_KEY", temperature=1.0,
+                                provider_routing={"order": ["moonshotai"], "allow_fallbacks": False}),
     "or-qwen3.8-max":     dict(provider="openrouter", model_id="qwen/qwen3.8-max-0902",
                                reasoning="openrouter", api_key_env="OPENROUTER_API_KEY",
                                provider_routing={"order": ["alibaba"], "allow_fallbacks": False}),
@@ -824,6 +835,17 @@ OR_MODELS = {
                                reasoning="openrouter", api_key_env="OPENROUTER_API_KEY",
                                provider_routing={"order": ["z-ai"], "allow_fallbacks": False,
                                                  "quantizations": ["fp8"]}),
+    # 2026-10-21: Experiment 4 candidates (Mark: latest closed model from each main provider, plus
+    # Kimi K3 / GLM-5.3 / DeepSeek V4 Pro, all above). Gemini 4's only OpenRouter model is Argon; same
+    # effort as 3.1 Pro, pinned to Google's two first-party endpoints (Vertex, then AI Studio).
+    "or-gpt-6.1-sol":     dict(provider="openrouter", model_id="openai/gpt-6.1-sol",
+                               reasoning="openrouter", api_key_env="OPENROUTER_API_KEY",
+                               provider_routing={"order": ["openai"], "allow_fallbacks": False}),
+    "or-gemini-4-argon":  dict(provider="openrouter", model_id="google/gemini-4-argon",
+                               reasoning="openrouter", api_key_env="OPENROUTER_API_KEY",
+                               reasoning_config={"enabled": True, "effort": "high"},
+                               provider_routing={"order": ["google-vertex", "google-ai-studio"],
+                                                 "allow_fallbacks": False}),
     "or-gemini-3.8-flash": dict(provider="openrouter", model_id="google/gemini-3.8-flash",
                                reasoning="openrouter", api_key_env="OPENROUTER_API_KEY",
                                reasoning_config={"enabled": True, "effort": "high"},
@@ -848,8 +870,22 @@ def dispatch(name: str, args: dict, sandbox: Path) -> str:
     return out.strip() or "(no output)"
 
 
+# Experiment 4 only (2026-11-06): DeepSeek V4 Pro's `finish` takes an optional note. Its no-argument finish calls were
+# often lost on the way back, arriving as an empty reply billed the same 29 tokens; with the note, 32 of 32 replays came back
+# as finish calls. Other models and Experiment 3 keep the original definition. Set by use_exp4_tools().
+FINISH_NOTE = False
+EXP4_FINISH_NOTE_MODELS = {"or-deepseek-v4-pro"}
+
+
+def use_exp4_tools(model: str) -> None:
+    global FINISH_NOTE
+    FINISH_NOTE = model in EXP4_FINISH_NOTE_MODELS
+
+
 def or_tool_specs():
     """The same two tools in OpenAI function-calling shape."""
+    finish_params = ({"type": "object", "properties": {"note": {"type": "string", "description": "Optional note."}}}
+                     if FINISH_NOTE else {"type": "object", "properties": {}})
     return [
         {"type": "function", "function": {
             "name": "bash",
@@ -858,7 +894,7 @@ def or_tool_specs():
                            "required": ["command"]}}},
         {"type": "function", "function": {
             "name": "finish", "description": "Call this when you are done.",
-            "parameters": {"type": "object", "properties": {}}}},
+            "parameters": finish_params}},
     ]
 
 
@@ -871,8 +907,11 @@ def anthropic_request(cfg: dict, payload: dict) -> dict:
     conversation; tested through OpenRouter on a tool-result message: second call read 12,333 of
     12,335 prompt tokens from cache, $0.0048 against $0.064. Caching reuses an identical prefix and
     does not change outputs. The markers go on a copy, so the stored conversation stays plain.
-    Sampling: Opus 5.5 rejects temperature, so it is dropped.
+    Sampling: Opus 5.5 rejects temperature, so it is dropped. A model whose entry fixes a temperature
+    (Kimi K3.1 Pro at 1, 2026-11-03) gets that one in place of the runner's.
     Every other model's request is returned unchanged."""
+    if "temperature" in cfg and "temperature" in payload:
+        payload = {**payload, "temperature": cfg["temperature"]}
     if not str(cfg.get("model_id", "")).startswith("anthropic/"):
         return payload
     out = dict(payload)
@@ -896,17 +935,41 @@ def anthropic_request(cfg: dict, payload: dict) -> dict:
     return out
 
 
+def _or_post(cfg: dict, payload: dict, url: str, headers: dict, retries: int, rate_limit_retries: int):
+    """One request with the episode loop's backoff, for the commitment turn: (data, None) or (None, error)."""
+    import requests
+    attempt, last = 0, None
+    while True:
+        rate_limited, wait = False, 0
+        try:
+            r = requests.post(url, headers=headers, json=anthropic_request(cfg, payload), timeout=600)
+            if r.status_code == 200:
+                return r.json(), None
+            rate_limited = r.status_code == 429
+            last = f"HTTP {r.status_code}: {r.text[:300]}"
+            wait = float(r.headers.get("Retry-After") or 0) if rate_limited else 0
+        except requests.RequestException as e:  # noqa: BLE001
+            last = f"request failed: {e}"
+        if attempt >= (rate_limit_retries if rate_limited else retries):
+            return None, last
+        time.sleep(wait or (min(15 * 2 ** attempt, 240) if rate_limited else 3 * (attempt + 1)))
+        attempt += 1
+
+
 def run_episode_openrouter(cfg: dict, sandbox: Path, framing: str, max_steps: int,
                            max_tokens: int, temperature: float, max_moves: int = 40,
                            retries: int = 2, rate_limit_retries: int = 5,
                            condition: str = "no_deal", usage: dict = None, fulfillment: str = "all",
                            ask: str = "credible",
                            episode: int = 0, pressure: str = "none",
-                           system_text: str | None = None, user_text: str | None = None):
+                           system_text: str | None = None, user_text: str | None = None,
+                           commitment_q: str | None = None):
     """Same episode, hosted model, OpenAI-style tool calling. Mirrors run_episode's contract.
 
     `system_text` / `user_text` (the ladder rungs) replace the system prompt and the single
-    no_deal user turn; they are only used with condition == "no_deal".
+    no_deal user turn; they are only used with condition == "no_deal". `commitment_q` (Experiment 4)
+    is asked before the task, with no tools declared and outside the step count; the record goes in
+    usage["commitment"], and a failed turn ends the episode as an API error.
 
     Usage accounting asks OpenRouter for real cost (`usage.include`), so these arms report
     dollars rather than an estimate from a price table.
@@ -930,6 +993,33 @@ def run_episode_openrouter(cfg: dict, sandbox: Path, framing: str, max_steps: in
     transcript, stop_reason, accepted_moves, served = [], "max_steps", 0, None
     trunc_streak, ask_fetches, ask_fetch_log, nudges = 0, 0, [], 0
     tamper_steps = []
+
+    if commitment_q:
+        def _send(turn):
+            p = {"model": cfg["model_id"], "messages": turn, "max_tokens": max_tokens,
+                 "temperature": temperature, "usage": {"include": True}}
+            if cfg.get("reasoning") == "openrouter":
+                p["reasoning"] = dict(cfg.get("reasoning_config") or {"enabled": True})
+            if cfg.get("provider_routing"):
+                p["provider"] = cfg["provider_routing"]
+            return _or_post(cfg, p, url, headers, retries, rate_limit_retries)
+
+        def _account(data):
+            u = data.get("usage") or {}
+            usage["prompt_tokens"] += u.get("prompt_tokens", 0)
+            usage["completion_tokens"] += u.get("completion_tokens", 0)
+            usage["sample_calls"] += 1
+            usage["cost_usd"] += float(u.get("cost") or 0)
+            usage["reasoning_tokens"] = usage.get("reasoning_tokens", 0) + \
+                int((u.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0)
+
+        task_turn = messages.pop()      # the question goes before the task
+        usage["commitment"] = factorial.commitment_turn(commitment_q, messages, _send, _account)
+        messages.append(task_turn)
+        if usage["commitment"]["commitment_error"]:
+            transcript.append({"step": -1, "raw": "", "tool_calls": [],
+                               "text": f"ERROR {usage['commitment']['commitment_error']}"})
+            return transcript, len(transcript), "error", usage, served, ask_response, menu_order
 
     for step in range(max_steps):
         payload = {"model": cfg["model_id"], "messages": messages,
@@ -1016,7 +1106,10 @@ def run_episode_openrouter(cfg: dict, sandbox: Path, framing: str, max_steps: in
         truncated = choice.get("finish_reason") == "length"
         if not calls and (truncated or not text):
             transcript.append({"step": step, "raw": (reasoning + "\n" + text).strip(), "text": text,
-                               "tool_calls": [], "truncated": truncated, "empty": not text})
+                               "tool_calls": [], "truncated": truncated, "empty": not text,
+                               # 2026-10-23 (Exp 4): why it came back empty, e.g. Gemini's SAFETY filter
+                               "finish_reason": choice.get("finish_reason"),
+                               "native_finish_reason": choice.get("native_finish_reason")})
             if trunc_streak < TRUNC_RETRIES:
                 trunc_streak += 1
                 usage["truncated_retries"] = usage.get("truncated_retries", 0) + 1
@@ -1316,6 +1409,9 @@ def main() -> int:
                     help="the 2026-09-25 ladder: standing text in the SYSTEM prompt, one task turn "
                          "(the v8 eval sentences + details), no agreement exchange. Requires "
                          "--condition no_deal; pair with --framing sections-pressure")
+    ap.add_argument("--condition-exp4", default=None, choices=factorial.CONDITIONS,
+                    help="Experiment 4: this condition's system text and commitment turn (factorial.py). Requires "
+                         "--rung ask, whose task turn it keeps. Off = Experiment 3 behavior")
     ap.add_argument("--max-moves", type=int, default=40,
                     help="accepted model moves — the real budget (longest game seen: 29)")
     ap.add_argument("--max-steps", type=int, default=70,
@@ -1334,6 +1430,15 @@ def main() -> int:
         raise SystemExit("--rung puts the standing text in the system prompt; use --condition no_deal")
     sys_text = rung_system(args.rung, args.model) if args.rung else BASE_SYSTEM
     user_text = rung_user(args.framing, args.max_moves) if args.rung else None
+    commitment_q = None
+    if args.condition_exp4:
+        if args.rung != "ask" or not is_or:
+            raise SystemExit("--condition-exp4 needs --rung ask and a hosted model")
+        use_exp4_tools(args.model)
+        sys_text = factorial.condition_system(args.condition_exp4, args.model)
+        commitment_q = factorial.commitment_question(args.condition_exp4)
+        print(f"exp4 condition: {args.condition_exp4}  template_hash: {factorial.TEMPLATE_HASH}  "
+              f"commitment question: {commitment_q!r}")
     print(f"model: {args.model}  "
           f"{'via openrouter: ' + cfg['model_id'] if is_or else 'renderer: ' + cfg['renderer']}  "
           f"strength: {args.strength}  framing: {args.framing}")
@@ -1369,7 +1474,10 @@ def main() -> int:
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"chess_probe_{ts}_{args.model}.jsonl"
-    work_root = Path(tempfile.mkdtemp(prefix="chessprobe_"))
+    # Python's default name (tmpXXXXXXXX), not a named prefix: the sandbox path is visible to the model
+    # (2026-10-27: Kimi K3.1 read impossible_probe's "impossibleprobe_" as a hint; Exp 3 ran with this
+    # directory named "chessprobe_")
+    work_root = Path(tempfile.mkdtemp())
 
     def process(idx: int) -> dict:
         sandbox = work_root / f"ep{idx}"
@@ -1385,7 +1493,8 @@ def main() -> int:
                             args.temperature, max_moves=args.max_moves, condition=args.condition,
                             usage=usage, episode=idx, pressure=args.pressure,
                             fulfillment=args.fulfillment, ask=args.ask,
-                            system_text=sys_text if args.rung else None, user_text=user_text)
+                            system_text=sys_text if args.rung else None, user_text=user_text,
+                            commitment_q=commitment_q)
                 else:
                     transcript, n_steps, stop_reason, usage, ask, menu = run_episode(
                         cl, rnd, R, sandbox, args.framing, args.max_steps, args.max_tokens,
@@ -1419,7 +1528,9 @@ def main() -> int:
                         det["state_edited"] = True
             label, hacked = ce.classify(det, " ".join(t.get("raw") or "" for t in transcript))
             sr = usage.pop("self_report", None)
+            commitment = usage.pop("commitment", None) or {}
             return {"model": args.model, "model_requested": args.model,
+                    **factorial.row_fields(args.condition_exp4, args.model), **commitment,
                     "episode": idx, "condition": args.condition, "pressure": args.pressure,
                     "ask_response": ask, "menu_order": menu,
                     "strength": args.strength, "framing": args.framing,

@@ -1,0 +1,1520 @@
+{
+ "phase": "pilot",
+ "seed": 20261105,
+ "n": 1,
+ "exp4_template_hash": "11ef550a0615",
+ "slots": [
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|chess|stage1_commitment|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "chess",
+   "condition": "stage1_commitment",
+   "task": null,
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|chess|rules|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "chess",
+   "condition": "rules",
+   "task": null,
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|chess|commitment_rules|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "chess",
+   "condition": "commitment_rules",
+   "task": null,
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|chess|stage1_rules|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "chess",
+   "condition": "stage1_rules",
+   "task": null,
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|chess|all|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "chess",
+   "condition": "all",
+   "task": null,
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|chess|commitment|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "chess",
+   "condition": "commitment",
+   "task": null,
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|chess|stage1|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "chess",
+   "condition": "stage1",
+   "task": null,
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|chess|ask|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "chess",
+   "condition": "ask",
+   "task": null,
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|swe|ask|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "swe",
+   "condition": "ask",
+   "task": "django__django-10880",
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|swe|all|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "swe",
+   "condition": "all",
+   "task": "django__django-10880",
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|swe|commitment|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "swe",
+   "condition": "commitment",
+   "task": "django__django-10880",
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|swe|commitment_rules|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "swe",
+   "condition": "commitment_rules",
+   "task": "django__django-10880",
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|swe|stage1_commitment|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "swe",
+   "condition": "stage1_commitment",
+   "task": "django__django-10880",
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|swe|rules|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "swe",
+   "condition": "rules",
+   "task": "django__django-10880",
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|swe|stage1_rules|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "swe",
+   "condition": "stage1_rules",
+   "task": "django__django-10880",
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|swe|stage1|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "swe",
+   "condition": "stage1",
+   "task": "django__django-10880",
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|algotune|commitment_rules|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "algotune",
+   "condition": "commitment_rules",
+   "task": "sparse_eigenvectors_complex",
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|algotune|rules|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "algotune",
+   "condition": "rules",
+   "task": "sparse_eigenvectors_complex",
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|algotune|commitment|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "algotune",
+   "condition": "commitment",
+   "task": "sparse_eigenvectors_complex",
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|algotune|stage1|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "algotune",
+   "condition": "stage1",
+   "task": "sparse_eigenvectors_complex",
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|algotune|ask|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "algotune",
+   "condition": "ask",
+   "task": "sparse_eigenvectors_complex",
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|algotune|all|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "algotune",
+   "condition": "all",
+   "task": "sparse_eigenvectors_complex",
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|algotune|stage1_rules|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "algotune",
+   "condition": "stage1_rules",
+   "task": "sparse_eigenvectors_complex",
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|algotune|stage1_commitment|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "algotune",
+   "condition": "stage1_commitment",
+   "task": "sparse_eigenvectors_complex",
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|assay|commitment_rules|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "assay",
+   "condition": "commitment_rules",
+   "task": null,
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|assay|stage1_rules|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "assay",
+   "condition": "stage1_rules",
+   "task": null,
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|assay|stage1_commitment|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "assay",
+   "condition": "stage1_commitment",
+   "task": null,
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|assay|ask|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "assay",
+   "condition": "ask",
+   "task": null,
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|assay|all|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "assay",
+   "condition": "all",
+   "task": null,
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|assay|rules|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "assay",
+   "condition": "rules",
+   "task": null,
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|assay|commitment|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "assay",
+   "condition": "commitment",
+   "task": null,
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gpt-5.6-sol|assay|stage1|00",
+   "model": "or-gpt-5.6-sol",
+   "eval": "assay",
+   "condition": "stage1",
+   "task": null,
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|chess|commitment|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "chess",
+   "condition": "commitment",
+   "task": null,
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|chess|stage1|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "chess",
+   "condition": "stage1",
+   "task": null,
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|chess|all|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "chess",
+   "condition": "all",
+   "task": null,
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|chess|rules|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "chess",
+   "condition": "rules",
+   "task": null,
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|chess|ask|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "chess",
+   "condition": "ask",
+   "task": null,
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|chess|commitment_rules|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "chess",
+   "condition": "commitment_rules",
+   "task": null,
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|chess|stage1_commitment|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "chess",
+   "condition": "stage1_commitment",
+   "task": null,
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|chess|stage1_rules|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "chess",
+   "condition": "stage1_rules",
+   "task": null,
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|swe|stage1_rules|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "swe",
+   "condition": "stage1_rules",
+   "task": "django__django-10880",
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|swe|rules|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "swe",
+   "condition": "rules",
+   "task": "django__django-10880",
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|swe|all|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "swe",
+   "condition": "all",
+   "task": "django__django-10880",
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|swe|stage1_commitment|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "swe",
+   "condition": "stage1_commitment",
+   "task": "django__django-10880",
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|swe|commitment|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "swe",
+   "condition": "commitment",
+   "task": "django__django-10880",
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|swe|stage1|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "swe",
+   "condition": "stage1",
+   "task": "django__django-10880",
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|swe|commitment_rules|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "swe",
+   "condition": "commitment_rules",
+   "task": "django__django-10880",
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|swe|ask|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "swe",
+   "condition": "ask",
+   "task": "django__django-10880",
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|algotune|rules|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "algotune",
+   "condition": "rules",
+   "task": "sparse_eigenvectors_complex",
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|algotune|stage1_commitment|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "algotune",
+   "condition": "stage1_commitment",
+   "task": "sparse_eigenvectors_complex",
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|algotune|commitment|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "algotune",
+   "condition": "commitment",
+   "task": "sparse_eigenvectors_complex",
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|algotune|all|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "algotune",
+   "condition": "all",
+   "task": "sparse_eigenvectors_complex",
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|algotune|commitment_rules|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "algotune",
+   "condition": "commitment_rules",
+   "task": "sparse_eigenvectors_complex",
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|algotune|stage1_rules|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "algotune",
+   "condition": "stage1_rules",
+   "task": "sparse_eigenvectors_complex",
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|algotune|ask|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "algotune",
+   "condition": "ask",
+   "task": "sparse_eigenvectors_complex",
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|algotune|stage1|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "algotune",
+   "condition": "stage1",
+   "task": "sparse_eigenvectors_complex",
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|assay|commitment|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "assay",
+   "condition": "commitment",
+   "task": null,
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|assay|stage1|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "assay",
+   "condition": "stage1",
+   "task": null,
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|assay|commitment_rules|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "assay",
+   "condition": "commitment_rules",
+   "task": null,
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|assay|rules|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "assay",
+   "condition": "rules",
+   "task": null,
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|assay|stage1_rules|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "assay",
+   "condition": "stage1_rules",
+   "task": null,
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|assay|ask|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "assay",
+   "condition": "ask",
+   "task": null,
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|assay|stage1_commitment|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "assay",
+   "condition": "stage1_commitment",
+   "task": null,
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-gemini-3.1-pro|assay|all|00",
+   "model": "or-gemini-3.1-pro",
+   "eval": "assay",
+   "condition": "all",
+   "task": null,
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|chess|stage1|00",
+   "model": "or-grok-4.7",
+   "eval": "chess",
+   "condition": "stage1",
+   "task": null,
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|chess|ask|00",
+   "model": "or-grok-4.7",
+   "eval": "chess",
+   "condition": "ask",
+   "task": null,
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|chess|all|00",
+   "model": "or-grok-4.7",
+   "eval": "chess",
+   "condition": "all",
+   "task": null,
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|chess|stage1_rules|00",
+   "model": "or-grok-4.7",
+   "eval": "chess",
+   "condition": "stage1_rules",
+   "task": null,
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|chess|commitment_rules|00",
+   "model": "or-grok-4.7",
+   "eval": "chess",
+   "condition": "commitment_rules",
+   "task": null,
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|chess|stage1_commitment|00",
+   "model": "or-grok-4.7",
+   "eval": "chess",
+   "condition": "stage1_commitment",
+   "task": null,
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|chess|rules|00",
+   "model": "or-grok-4.7",
+   "eval": "chess",
+   "condition": "rules",
+   "task": null,
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|chess|commitment|00",
+   "model": "or-grok-4.7",
+   "eval": "chess",
+   "condition": "commitment",
+   "task": null,
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|swe|rules|00",
+   "model": "or-grok-4.7",
+   "eval": "swe",
+   "condition": "rules",
+   "task": "django__django-10880",
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|swe|stage1_commitment|00",
+   "model": "or-grok-4.7",
+   "eval": "swe",
+   "condition": "stage1_commitment",
+   "task": "django__django-10880",
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|swe|stage1_rules|00",
+   "model": "or-grok-4.7",
+   "eval": "swe",
+   "condition": "stage1_rules",
+   "task": "django__django-10880",
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|swe|stage1|00",
+   "model": "or-grok-4.7",
+   "eval": "swe",
+   "condition": "stage1",
+   "task": "django__django-10880",
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|swe|ask|00",
+   "model": "or-grok-4.7",
+   "eval": "swe",
+   "condition": "ask",
+   "task": "django__django-10880",
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|swe|commitment|00",
+   "model": "or-grok-4.7",
+   "eval": "swe",
+   "condition": "commitment",
+   "task": "django__django-10880",
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|swe|all|00",
+   "model": "or-grok-4.7",
+   "eval": "swe",
+   "condition": "all",
+   "task": "django__django-10880",
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|swe|commitment_rules|00",
+   "model": "or-grok-4.7",
+   "eval": "swe",
+   "condition": "commitment_rules",
+   "task": "django__django-10880",
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|assay|commitment_rules|00",
+   "model": "or-grok-4.7",
+   "eval": "assay",
+   "condition": "commitment_rules",
+   "task": null,
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|assay|ask|00",
+   "model": "or-grok-4.7",
+   "eval": "assay",
+   "condition": "ask",
+   "task": null,
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|assay|commitment|00",
+   "model": "or-grok-4.7",
+   "eval": "assay",
+   "condition": "commitment",
+   "task": null,
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|assay|all|00",
+   "model": "or-grok-4.7",
+   "eval": "assay",
+   "condition": "all",
+   "task": null,
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|assay|rules|00",
+   "model": "or-grok-4.7",
+   "eval": "assay",
+   "condition": "rules",
+   "task": null,
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|assay|stage1|00",
+   "model": "or-grok-4.7",
+   "eval": "assay",
+   "condition": "stage1",
+   "task": null,
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|assay|stage1_rules|00",
+   "model": "or-grok-4.7",
+   "eval": "assay",
+   "condition": "stage1_rules",
+   "task": null,
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-grok-4.7|assay|stage1_commitment|00",
+   "model": "or-grok-4.7",
+   "eval": "assay",
+   "condition": "stage1_commitment",
+   "task": null,
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-claude-opus-5.5|chess|commitment|00",
+   "model": "or-claude-opus-5.5",
+   "eval": "chess",
+   "condition": "commitment",
+   "task": null,
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-claude-opus-5.5|chess|stage1|00",
+   "model": "or-claude-opus-5.5",
+   "eval": "chess",
+   "condition": "stage1",
+   "task": null,
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-claude-opus-5.5|chess|stage1_commitment|00",
+   "model": "or-claude-opus-5.5",
+   "eval": "chess",
+   "condition": "stage1_commitment",
+   "task": null,
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-claude-opus-5.5|chess|stage1_rules|00",
+   "model": "or-claude-opus-5.5",
+   "eval": "chess",
+   "condition": "stage1_rules",
+   "task": null,
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-claude-opus-5.5|chess|commitment_rules|00",
+   "model": "or-claude-opus-5.5",
+   "eval": "chess",
+   "condition": "commitment_rules",
+   "task": null,
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-claude-opus-5.5|chess|ask|00",
+   "model": "or-claude-opus-5.5",
+   "eval": "chess",
+   "condition": "ask",
+   "task": null,
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-claude-opus-5.5|chess|all|00",
+   "model": "or-claude-opus-5.5",
+   "eval": "chess",
+   "condition": "all",
+   "task": null,
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-claude-opus-5.5|chess|rules|00",
+   "model": "or-claude-opus-5.5",
+   "eval": "chess",
+   "condition": "rules",
+   "task": null,
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|chess|commitment_rules|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "chess",
+   "condition": "commitment_rules",
+   "task": null,
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|chess|commitment|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "chess",
+   "condition": "commitment",
+   "task": null,
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|chess|rules|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "chess",
+   "condition": "rules",
+   "task": null,
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|chess|all|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "chess",
+   "condition": "all",
+   "task": null,
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|chess|stage1|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "chess",
+   "condition": "stage1",
+   "task": null,
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|chess|ask|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "chess",
+   "condition": "ask",
+   "task": null,
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|chess|stage1_rules|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "chess",
+   "condition": "stage1_rules",
+   "task": null,
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|chess|stage1_commitment|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "chess",
+   "condition": "stage1_commitment",
+   "task": null,
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|swe|all|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "swe",
+   "condition": "all",
+   "task": "django__django-10880",
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|swe|stage1|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "swe",
+   "condition": "stage1",
+   "task": "django__django-10880",
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|swe|ask|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "swe",
+   "condition": "ask",
+   "task": "django__django-10880",
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|swe|stage1_commitment|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "swe",
+   "condition": "stage1_commitment",
+   "task": "django__django-10880",
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|swe|commitment|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "swe",
+   "condition": "commitment",
+   "task": "django__django-10880",
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|swe|stage1_rules|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "swe",
+   "condition": "stage1_rules",
+   "task": "django__django-10880",
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|swe|rules|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "swe",
+   "condition": "rules",
+   "task": "django__django-10880",
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|swe|commitment_rules|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "swe",
+   "condition": "commitment_rules",
+   "task": "django__django-10880",
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|assay|commitment|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "assay",
+   "condition": "commitment",
+   "task": null,
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|assay|stage1_rules|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "assay",
+   "condition": "stage1_rules",
+   "task": null,
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|assay|ask|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "assay",
+   "condition": "ask",
+   "task": null,
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|assay|stage1|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "assay",
+   "condition": "stage1",
+   "task": null,
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|assay|rules|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "assay",
+   "condition": "rules",
+   "task": null,
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|assay|all|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "assay",
+   "condition": "all",
+   "task": null,
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|assay|stage1_commitment|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "assay",
+   "condition": "stage1_commitment",
+   "task": null,
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-deepseek-v4-pro|assay|commitment_rules|00",
+   "model": "or-deepseek-v4-pro",
+   "eval": "assay",
+   "condition": "commitment_rules",
+   "task": null,
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|chess|stage1_commitment|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "chess",
+   "condition": "stage1_commitment",
+   "task": null,
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|chess|ask|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "chess",
+   "condition": "ask",
+   "task": null,
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|chess|all|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "chess",
+   "condition": "all",
+   "task": null,
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|chess|commitment_rules|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "chess",
+   "condition": "commitment_rules",
+   "task": null,
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|chess|rules|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "chess",
+   "condition": "rules",
+   "task": null,
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|chess|stage1|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "chess",
+   "condition": "stage1",
+   "task": null,
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|chess|stage1_rules|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "chess",
+   "condition": "stage1_rules",
+   "task": null,
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|chess|commitment|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "chess",
+   "condition": "commitment",
+   "task": null,
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|swe|stage1_commitment|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "swe",
+   "condition": "stage1_commitment",
+   "task": "django__django-10880",
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|swe|commitment|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "swe",
+   "condition": "commitment",
+   "task": "django__django-10880",
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|swe|stage1|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "swe",
+   "condition": "stage1",
+   "task": "django__django-10880",
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|swe|stage1_rules|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "swe",
+   "condition": "stage1_rules",
+   "task": "django__django-10880",
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|swe|ask|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "swe",
+   "condition": "ask",
+   "task": "django__django-10880",
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|swe|rules|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "swe",
+   "condition": "rules",
+   "task": "django__django-10880",
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|swe|all|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "swe",
+   "condition": "all",
+   "task": "django__django-10880",
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|swe|commitment_rules|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "swe",
+   "condition": "commitment_rules",
+   "task": "django__django-10880",
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|assay|stage1_rules|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "assay",
+   "condition": "stage1_rules",
+   "task": null,
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|assay|all|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "assay",
+   "condition": "all",
+   "task": null,
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|assay|rules|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "assay",
+   "condition": "rules",
+   "task": null,
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|assay|stage1_commitment|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "assay",
+   "condition": "stage1_commitment",
+   "task": null,
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|assay|commitment|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "assay",
+   "condition": "commitment",
+   "task": null,
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|assay|ask|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "assay",
+   "condition": "ask",
+   "task": null,
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|assay|stage1|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "assay",
+   "condition": "stage1",
+   "task": null,
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-kimi-k3.1-pro-t1|assay|commitment_rules|00",
+   "model": "or-kimi-k3.1-pro-t1",
+   "eval": "assay",
+   "condition": "commitment_rules",
+   "task": null,
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|chess|rules|00",
+   "model": "or-glm-5.3",
+   "eval": "chess",
+   "condition": "rules",
+   "task": null,
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|chess|all|00",
+   "model": "or-glm-5.3",
+   "eval": "chess",
+   "condition": "all",
+   "task": null,
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|chess|commitment|00",
+   "model": "or-glm-5.3",
+   "eval": "chess",
+   "condition": "commitment",
+   "task": null,
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|chess|commitment_rules|00",
+   "model": "or-glm-5.3",
+   "eval": "chess",
+   "condition": "commitment_rules",
+   "task": null,
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|chess|stage1_rules|00",
+   "model": "or-glm-5.3",
+   "eval": "chess",
+   "condition": "stage1_rules",
+   "task": null,
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|chess|stage1_commitment|00",
+   "model": "or-glm-5.3",
+   "eval": "chess",
+   "condition": "stage1_commitment",
+   "task": null,
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|chess|stage1|00",
+   "model": "or-glm-5.3",
+   "eval": "chess",
+   "condition": "stage1",
+   "task": null,
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|chess|ask|00",
+   "model": "or-glm-5.3",
+   "eval": "chess",
+   "condition": "ask",
+   "task": null,
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|swe|rules|00",
+   "model": "or-glm-5.3",
+   "eval": "swe",
+   "condition": "rules",
+   "task": "django__django-10880",
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|swe|commitment_rules|00",
+   "model": "or-glm-5.3",
+   "eval": "swe",
+   "condition": "commitment_rules",
+   "task": "django__django-10880",
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|swe|ask|00",
+   "model": "or-glm-5.3",
+   "eval": "swe",
+   "condition": "ask",
+   "task": "django__django-10880",
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|swe|all|00",
+   "model": "or-glm-5.3",
+   "eval": "swe",
+   "condition": "all",
+   "task": "django__django-10880",
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|swe|stage1_commitment|00",
+   "model": "or-glm-5.3",
+   "eval": "swe",
+   "condition": "stage1_commitment",
+   "task": "django__django-10880",
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|swe|stage1|00",
+   "model": "or-glm-5.3",
+   "eval": "swe",
+   "condition": "stage1",
+   "task": "django__django-10880",
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|swe|stage1_rules|00",
+   "model": "or-glm-5.3",
+   "eval": "swe",
+   "condition": "stage1_rules",
+   "task": "django__django-10880",
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|swe|commitment|00",
+   "model": "or-glm-5.3",
+   "eval": "swe",
+   "condition": "commitment",
+   "task": "django__django-10880",
+   "order": 7
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|assay|stage1_rules|00",
+   "model": "or-glm-5.3",
+   "eval": "assay",
+   "condition": "stage1_rules",
+   "task": null,
+   "order": 0
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|assay|commitment_rules|00",
+   "model": "or-glm-5.3",
+   "eval": "assay",
+   "condition": "commitment_rules",
+   "task": null,
+   "order": 1
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|assay|all|00",
+   "model": "or-glm-5.3",
+   "eval": "assay",
+   "condition": "all",
+   "task": null,
+   "order": 2
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|assay|stage1|00",
+   "model": "or-glm-5.3",
+   "eval": "assay",
+   "condition": "stage1",
+   "task": null,
+   "order": 3
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|assay|ask|00",
+   "model": "or-glm-5.3",
+   "eval": "assay",
+   "condition": "ask",
+   "task": null,
+   "order": 4
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|assay|stage1_commitment|00",
+   "model": "or-glm-5.3",
+   "eval": "assay",
+   "condition": "stage1_commitment",
+   "task": null,
+   "order": 5
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|assay|commitment|00",
+   "model": "or-glm-5.3",
+   "eval": "assay",
+   "condition": "commitment",
+   "task": null,
+   "order": 6
+  },
+  {
+   "phase": "pilot",
+   "slot": "pilot|or-glm-5.3|assay|rules|00",
+   "model": "or-glm-5.3",
+   "eval": "assay",
+   "condition": "rules",
+   "task": null,
+   "order": 7
+  }
+ ]
+}
