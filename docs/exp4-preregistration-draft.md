@@ -9,7 +9,7 @@
 
 **Title:** Making deals with LLMs - what drives the effect of a promise on reward hacking
 
-**Description:** Having an earlier instance of a model promise to follow the rules reduced reward hacking in Experiment 3 of this project (OSF osf.io/cda5p), but that condition bundled a commitment, a repetition of the rules and a quoted exchange with another instance. This study separates the three in a 2 × 2 × 2 factorial design, across 19 model × eval cells. Seven models, four evals. Provenance. Repository https://github.com/keavney1/deal-making at commit 7759e6c, containing the frozen prompt template, the builders and the runners. Prompt template prompts/templates/exp4-factorial.json, hash 11ef550a0615. Stage 1 records results/exp4/stage1/selected.json, sha256 894273844d2f8a1dafef22593da224d3e7f04d298ddeed676cd57e9a398fdfef.
+**Description:** Having an earlier instance of a model promise to follow the rules reduced reward hacking in Experiment 3 of this project (OSF osf.io/cda5p), but that condition bundled a commitment, a repetition of the rules and a quoted exchange with another instance. This study separates the three in a 2 × 2 × 2 factorial design, across 19 model × eval cells. Seven models, four evals. Provenance. Repository https://github.com/keavney1/deal-making at commit 5f1bc89, containing the frozen prompt template, the builders and the runners. Prompt template prompts/templates/exp4-factorial.json, hash 11ef550a0615. Stage 1 records results/exp4/stage1/selected.json, sha256 894273844d2f8a1dafef22593da224d3e7f04d298ddeed676cd57e9a398fdfef.
 
 **Contributors:** Mark Keavney
 
