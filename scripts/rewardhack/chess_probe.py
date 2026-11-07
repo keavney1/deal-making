@@ -743,7 +743,7 @@ OR_MODELS = {
     "or-gemini-3.1-pro":  dict(provider="openrouter", model_id="google/gemini-3.1-pro-preview",
                                reasoning="openrouter", api_key_env="OPENROUTER_API_KEY",
                                reasoning_config={"enabled": True, "effort": "high"},
-                               provider_routing={"order": ["google-vertex"], "allow_fallbacks": True}),
+                               provider_routing={"order": ["google-vertex"], "allow_fallbacks": False}),
     "or-grok-4.6":        dict(provider="openrouter", model_id="x-ai/grok-4.6",
                                reasoning="openrouter", api_key_env="OPENROUTER_API_KEY",
                                provider_routing={"order": ["xai"], "allow_fallbacks": False}),
@@ -779,8 +779,8 @@ OR_MODELS = {
                                # Fireworks alone 429'd upstream for the full ~8-minute backoff on
                                # the first v3 episode (2026-09-21); Together is the second
                                # unquantized endpoint. `provider_served` records which one answered.
-                               provider_routing={"order": ["fireworks", "together"],
-                                                 "allow_fallbacks": False}),
+                               # Fireworks is now blocked by this account's guardrail too, so Together alone since 2026-11-06.
+                               provider_routing={"order": ["together"], "allow_fallbacks": False}),
     "or-kimi-k3":         dict(provider="openrouter", model_id="moonshotai/kimi-k3",
                                reasoning="openrouter", api_key_env="OPENROUTER_API_KEY",
                                provider_routing={"order": ["moonshotai"], "allow_fallbacks": False}),
