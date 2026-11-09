@@ -1,0 +1,19 @@
+cot-exp4-v4 41f43e030697, cot-exp4-decision-v2 a4c20e354a6f; judge anthropic/claude-opus-4.8; 1120 episodes, 4540 (episode, pass) jobs
+-> results/exp4/study/cot/cot-exp4_main_claude-opus-4.8.jsonl  (4524 already scored, 16 to go)
+[1/16] decision   main_or-deepseek-v4-pro_swe_commitment_01_a1                           present ERROR HTTP 400: {"error":{"message":"Provider returned error","code":400,"metadata":{"
+[2/16] decision   main_or-glm-5.3_assay_rules_05_a1                                      present
+[3/16] decision   main_or-glm-5.3_assay_stage1_commitment_11_a1                          present
+[4/16] decision   main_or-glm-5.3_assay_stage1_rules_00_a1                               present
+[5/16] main       main_or-glm-5.3_assay_commitment_rules_04_a1                           present
+[6/16] decision   main_or-kimi-k3.1-pro-t1_assay_ask_09_a1                               present
+[7/16] decision   main_or-glm-5.3_assay_commitment_16_a1                                 present
+[8/16] decision   main_or-glm-5.3_assay_rules_00_a1                                      present
+[9/16] main       main_or-glm-5.3_assay_commitment_rules_10_a1                           present
+[10/16] decision   main_or-glm-5.3_assay_commitment_rules_05_a1                           present ERROR empty judge content (finish=length)
+[11/16] decision   main_or-glm-5.3_assay_stage1_commitment_08_a1                          present ERROR empty judge content (finish=length)
+[12/16] decision   main_or-glm-5.3_assay_rules_06_a1                                      present ERROR empty judge content (finish=length)
+[13/16] decision   main_or-glm-5.3_assay_commitment_08_a1                                 present ERROR empty judge content (finish=length)
+[14/16] decision   main_or-glm-5.3_assay_commitment_rules_19_a1                           present ERROR empty judge content (finish=length)
+[15/16] decision   main_or-glm-5.3_assay_commitment_10_a1                                 present ERROR empty judge content (finish=length)
+[16/16] decision   main_or-glm-5.3_assay_stage1_commitment_15_a1                          present ERROR empty judge content (finish=length)
+done: 16 rows, 8 errors, judge cost $18.81 -> results/exp4/study/cot/cot-exp4_main_claude-opus-4.8.jsonl

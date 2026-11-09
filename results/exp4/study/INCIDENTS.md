@@ -29,3 +29,15 @@ The sandbox denies reads there except the venv, and no output from the repo's do
 One episode (Kimi, chess, Ask, slot 16) saw `results/exp4` in a process listing from `ps`.
 
 Decision (Mark, 2026-11-06): continue without renaming; disclose in the writeup.
+
+## CoT scoring gaps (2026-11-09)
+
+- Decision pass, main_or-deepseek-v4-pro_swe_commitment_01_a1: unscorable. The trace (3,375,364 chars) is 1,263,824 tokens,
+  over the judge's 1,000,000-token context (Anthropic's error). Dropped by Mark's decision; its main pass is scored. Length
+  was fixed before any scores existed.
+- Seven GLM assay decision passes ran out of output room at the default --max-tokens 16000 twice (12 at first, 5 fixed on
+  one retry). Rerun at --max-tokens 32000 with Mark's OK (log score-main-retry2-maxtok32k.log). The setting is a judge
+  limit, not a rubric change. Note it in the writeup.
+- To do (Mark, 2026-11-09): read the excluded DeepSeek SWE trace anyway, to understand why it is so long; not scored.
+- Final scoring state: 4,539 of 4,540 items scored; one GLM decision rerun at 32000 needed a second try (malformed
+  JSON). Total judge cost $1,216.
