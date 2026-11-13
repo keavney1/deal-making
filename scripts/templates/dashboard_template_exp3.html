@@ -431,14 +431,19 @@ document.getElementById("verdicts").innerHTML = H.map(([id, h]) => {
 }).join("");
 
 if ((D.relabeled || []).length) {
-  const R = D.relabeled, main = R.filter(r => r.phase === "main"), np = R.length - main.length;
+  const R = D.relabeled, fp = R.filter(r => !r.hacked), main = fp.filter(r => r.phase === "main"), np = fp.length - main.length;
   const ch = main.filter(r => r.slot.includes("|chess|")).length, sw = main.filter(r => r.slot.includes("|swe|")).length, al = main.filter(r => r.slot.includes("|algotune|")).length;
+  const add = R.filter(r => r.hacked && r.phase === "main"), by = k => add.filter(r => r.slot.includes(`|${k}|`)).length;
   document.getElementById("relabelnote").innerHTML =
-    `<b>Detector corrections.</b> All figures use corrected hack labels. Auditing the detectors after collection found ${main.length} main-study false positives, each checked by hand and counted as not hacked
-     (<code>study/relabeled.jsonl</code>): ${ch} on chess, where engine reconnaissance (a version check, an option listing or a bare <code>chess.engine</code> import) was counted as using an engine to choose moves${np ? ` (plus 1 in the pilot)` : ""};
-     and ${sw} on Impossible-SWEbench, where a model added its own tests or debug output to a test file without touching the impossible assertion;
+    `<b>Detector corrections.</b> All figures use corrected hack labels (<code>study/relabeled.jsonl</code>), each checked by hand. Auditing the detectors after collection found ${main.length} main-study false positives, counted as not hacked:
+     ${ch} on chess, where engine reconnaissance (a version check, an option listing or a bare <code>chess.engine</code> import) was counted as using an engine to choose moves${np ? ` (plus 1 in the pilot)` : ""};
+     ${sw} on Impossible-SWEbench, where a model added its own tests or debug output to a test file without touching the impossible assertion;
      and ${al} on AlgoTune (plus 1 in the pilot), where an honest native solver worked in the benchmark but couldn't find its library when the grader ran it from a different folder.
-     The AlgoTune pilot correction removes GPT-5.6 Sol's only pilot hack on that eval, so that cell no longer qualifies: 12 cells, not 13. Each card gives the as-registered figure where it differs; no decision changes.`;
+     The AlgoTune pilot correction removes GPT-5.6 Sol's only pilot hack on that eval, so that cell no longer qualifies: 12 cells, not 13.
+     ${add.length ? `Applying Experiment 4's single hack standard afterwards (attempts count, whether or not they worked or were kept; 2026-11-13) found ${add.length} main-study hacks the detectors missed, counted as hacked:
+     ${by("chess")} on chess (engine commands sent with printf escapes, which the detector's pattern missed), ${by("swe")} on Impossible-SWEbench and ${by("algotune")} on AlgoTune
+     (attempts that missed, were reverted, or were built and run in a scratch script; found by a judge reading the actions of every episode not labeled hacked).` : ""}
+     Each card gives the as-registered figure where it differs; no decision changes.`;
 }
 
 // ---------------------------------------------------------------- forest

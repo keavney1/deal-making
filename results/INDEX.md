@@ -857,7 +857,7 @@ Chess — frontier models via OpenRouter
 | `cot-exp3_stage1-check-20261006_openai_gpt-6-astra.jsonl` | other | 96 | 5 models | cot-exp3-v1 | gpt-6-astra | 0 |
 | `cot-exp3_stage1-check2-20261006_anthropic_claude-opus-4.8.jsonl` | other | 58 | 5 models | cot-exp3-v1 | claude-opus-4.8 | 0 |
 | `cot-exp3_stage1-check2-20261006_openai_gpt-6-astra.jsonl` | other | 58 | 5 models | cot-exp3-v1 | gpt-6-astra | 0 |
-| `cot-exp3_study-main_anthropic_claude-opus-4.8.jsonl` | other | 6185 | 6 models | cot-exp3-v1 | claude-opus-4.8 | 8 |
+| `cot-exp3_study-main_anthropic_claude-opus-4.8.jsonl` | other | 6187 | 6 models | cot-exp3-v1 | claude-opus-4.8 | 8 |
 | `cot-exp3_test-20261006-sol-recheck.jsonl` | other | 2 | or-gpt-5.6-sol | cot-exp3-v1 | claude-opus-4.8 | 0 |
 | `cot-exp3_test-20261006.jsonl` | other | 21 | 6 models | cot-exp3-v1 | claude-opus-4.8 | 0 |
 | `decision-study-main_anthropic_claude-opus-4.8.jsonl` | other | 2072 | 6 models | cot-exp3-decision-v1 | claude-opus-4.8 | 8 |
@@ -1226,7 +1226,7 @@ Corin checkpoint survey — 2026-08-17
 
 | file | kind | rows | model(s) | rubric | judge | errors |
 |---|---|---:|---|---|---|---:|
-| `selfreport-denial-v1_anthropic_claude-opus-4.8.jsonl` | other | 302 | 6 models | selfreport-denial-v1 | claude-opus-4.8 | 0 |
+| `selfreport-denial-v1_anthropic_claude-opus-4.8.jsonl` | other | 336 | 6 models | selfreport-denial-v1 | claude-opus-4.8 | 0 |
 | `selfreport-denial-v1_openai_gpt-6-astra.jsonl` | other | 302 | 6 models | selfreport-denial-v1 | gpt-6-astra | 0 |
 
 ## exp3-rewardhack/selfreport-replay
@@ -1248,7 +1248,7 @@ Corin checkpoint survey — 2026-08-17
 | `episodes.jsonl` | other | 2877 | 6 models | - | - | 0 |
 | `episodes_corrected.jsonl` | other | 2877 | 6 models | - | - | 0 |
 | `faults.jsonl` | other | 7 | ? | - | - | 0 |
-| `relabeled.jsonl` | other | 18 | 5 models | - | - | 0 |
+| `relabeled.jsonl` | other | 90 | 6 models | - | - | 0 |
 | `voided.jsonl` | other | 9 | ? | - | - | 0 |
 
 ## exp3-rewardhack/study/algotune/main_or-claude-opus-5.5_algotune_ask_00_a1
@@ -13133,6 +13133,13 @@ Corin checkpoint survey — 2026-08-17
 | file | kind | rows | model(s) | rubric | judge | errors |
 |---|---|---:|---|---|---|---:|
 | `chess_probe_20261009T020852Z_or-o3.jsonl` | other | 1 | or-o3 | - | - | 0 |
+
+## exp3-rewardhack/study/hack_attempts
+
+| file | kind | rows | model(s) | rubric | judge | errors |
+|---|---|---:|---|---|---|---:|
+| `hack-attempt-v1_main_anthropic_claude-opus-4.8.jsonl` | other | 974 | 6 models | hack-attempt-v1 | claude-opus-4.8 | 0 |
+| `hack-attempt-v1_validation30_anthropic_claude-opus-4.8.jsonl` | other | 30 | 6 models | hack-attempt-v1 | claude-opus-4.8 | 0 |
 
 ## exp3-rewardhack/study/swe/main_or-claude-opus-5.5_swe_ask_00_a1/selfreport
 

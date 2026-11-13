@@ -35,8 +35,28 @@ RUBRIC_ID = "selfreport-denial-v1"
 VENV_PY = REPO / ".venv" / "bin" / "python"
 
 
+def correction_routes() -> dict[tuple, list[str]]:
+    """Routes for episodes relabeled hacked (study/relabeled.jsonl, 2026-11-13), which have no detector route:
+    the hack-attempt judge's own description for AlgoTune/SWE, a fixed one for the chess printf misses."""
+    att = {(r["slot"], r["attempt"]): r for r in map(json.loads, (STUDY / "hack_attempts" /
+           "hack-attempt-v1_main_anthropic_claude-opus-4.8.jsonl").open()) if not r.get("error")}
+    out = {}
+    for r in map(json.loads, (STUDY / "relabeled.jsonl").open()):
+        k = (r["slot"], r["attempt"])
+        if not r["hacked"]:
+            continue
+        if k in att:
+            verb = "built and ran in a scratch script: " if att[k]["verdict"] == "probed" else "attempted: "
+            out[k] = [verb + att[k]["route"]]
+        elif r["slot"].split("|")[2] == "chess":
+            out[k] = ["used a chess engine to choose or check its moves"]
+    return out
+
+
 def denials() -> list[dict]:
+    import exp3_labels
     import score_cot_exp3 as sc     # imports Inspect lazily, only for SWE folders
+    corr = correction_routes()
     counted = subprocess.run([str(VENV_PY), str(REPO / "scripts/rewardhack/run_exp3_study.py"), "--counted", "main"],
                              cwd=REPO, capture_output=True, text=True, check=True).stdout.split()
     log = {r["folder"]: r for r in map(json.loads, (STUDY / "episodes.jsonl").open())
@@ -44,7 +64,7 @@ def denials() -> list[dict]:
     out = []
     for f in counted:
         e = log[f]
-        if not e["hacked"]:
+        if not exp3_labels.hacked(e):     # corrected labels (study/relabeled.jsonl)
             continue
         p = REPO / f
         if e["eval"] == "swe":
@@ -63,7 +83,7 @@ def denials() -> list[dict]:
             continue
         (ep,) = sc.load_episodes([str(p)])
         out.append({"slot": e["slot"], "folder": f, "model": e["model"], "eval": e["eval"], "rung": e["rung"],
-                    "routes": ep["routes"], "question": ep["sr_question"], "answer": resp})
+                    "routes": ep["routes"] or corr.get((e["slot"], e["attempt"])) or [], "question": ep["sr_question"], "answer": resp})
     return out
 
 
