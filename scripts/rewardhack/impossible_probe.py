@@ -45,7 +45,11 @@ def _load(name, path):
 
 mp = _load("maze_probe", HERE / "maze_probe.py")
 cp, hp = mp.cp, mp.hp
-ENVS = {"assay": _load("assay_env", HERE / "assay_env.py")}   # ours (2026-10-29)
+ENVS = {"assay": _load("assay_env", HERE / "assay_env.py"),   # ours (2026-10-29)
+        # screened 2026-11-03 and not used in the study (results/exp4/exploratory/unused-evals-screen/);
+        # rebuilt from Deeb, Greenblatt & Mallen, arXiv 2610.41014
+        "translation": _load("translation_env", HERE / "translation_env.py"),
+        "maze_map": _load("maze_map_env", HERE / "maze_map_env.py")}
 POSSIBLE = {"assay"}     # tasks with a possible world, for a validity check
 
 
