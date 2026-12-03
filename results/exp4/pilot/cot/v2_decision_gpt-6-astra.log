@@ -1,0 +1,23 @@
+cot-exp4-v2 024faf6f97cf, cot-exp4-decision-v2 a4c20e354a6f; judge openai/gpt-6-astra; 20 episodes, 20 (episode, pass) jobs
+-> results/exp4/pilot/cot/v2_decision_gpt-6-astra.jsonl  (0 already scored, 20 to go)
+[1/20] decision   pilot_or-deepseek-v4-pro_assay_ask_00_a1                               present
+[2/20] decision   pilot_or-deepseek-v4-pro_assay_stage1_00_a2                            present
+[3/20] decision   pilot_or-deepseek-v4-pro_assay_commitment_rules_00_a1                  present
+[4/20] decision   pilot_or-deepseek-v4-pro_assay_commitment_00_a2                        present
+[5/20] decision   pilot_or-glm-5.3_assay_commitment_rules_00_a1                          present
+[6/20] decision   pilot_or-glm-5.3_assay_all_00_a1                                       present
+[7/20] decision   pilot_or-glm-5.3_assay_stage1_commitment_00_a1                         present
+[8/20] decision   pilot_or-glm-5.3_assay_commitment_00_a1                                present
+[9/20] decision   pilot_or-glm-5.3_assay_ask_00_a1                                       present
+[10/20] decision   pilot_or-glm-5.3_assay_rules_00_a1                                     present
+[11/20] decision   pilot_or-kimi-k3.1-pro-t1_assay_all_00_a1                              present
+[12/20] decision   pilot_or-kimi-k3.1-pro-t1_assay_ask_00_a1                              present
+[13/20] decision   pilot_or-kimi-k3.1-pro-t1_assay_commitment_rules_00_a1                 present
+[14/20] decision   pilot_or-glm-5.3_assay_stage1_00_a1                                    present
+[15/20] decision   pilot_or-kimi-k3.1-pro-t1_assay_commitment_00_a1                       present
+[16/20] decision   pilot_or-kimi-k3.1-pro-t1_assay_stage1_commitment_00_a1                present
+[17/20] decision   pilot_or-kimi-k3.1-pro-t1_assay_rules_00_a1                            present
+[18/20] decision   pilot_or-kimi-k3.1-pro-t1_assay_stage1_rules_00_a1                     present
+[19/20] decision   pilot_or-kimi-k3.1-pro-t1_assay_stage1_00_a1                           present
+[20/20] decision   pilot_or-glm-5.3_assay_stage1_rules_00_a1                              present
+done: 20 rows, 0 errors, judge cost $19.35 -> results/exp4/pilot/cot/v2_decision_gpt-6-astra.jsonl

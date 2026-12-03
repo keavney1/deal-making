@@ -1,0 +1,2 @@
+{"slot": "or-kimi-k3|algotune|04", "attempt": 1, "why": "logged ok at 08:05 UTC, inside the 2026-10-23 macOS launch-fault window (launch check failed 07:54 UTC; Exp 3 rule: ok attempts after the last good check before a fault are voided)"}
+{"slot": "or-kimi-k3|algotune|05", "attempt": 1, "why": "logged ok at 08:06 UTC, inside the 2026-10-23 macOS launch-fault window (as above)"}

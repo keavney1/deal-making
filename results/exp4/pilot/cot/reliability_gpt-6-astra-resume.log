@@ -1,0 +1,4 @@
+cot-exp4-v1 b9b037c304b5, cot-exp4-decision-v1 31e2c4d5a621; judge openai/gpt-6-astra; 60 episodes, 240 (episode, pass) jobs
+-> results/exp4/pilot/cot/reliability_gpt-6-astra.jsonl  (239 already scored, 1 to go)
+[1/1] selfreport pilot_or-deepseek-v4-pro_chess_ask_00_a1                               present
+done: 1 rows, 0 errors, judge cost $0.01 -> results/exp4/pilot/cot/reliability_gpt-6-astra.jsonl

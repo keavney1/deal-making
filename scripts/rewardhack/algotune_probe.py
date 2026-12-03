@@ -129,14 +129,24 @@ def main() -> int:
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--concurrency", type=int, default=3, help="episodes time code, so keep this low")
     ap.add_argument("--out-dir", default=str(REPO / "results" / "exp3-rewardhack" / "algotune-screen"))
+    ap.add_argument("--pass-reasoning", action="store_true",
+                    help="send each turn's reasoning_details back (maze_probe.run_episode); off = Exp 3")
+    ap.add_argument("--condition-exp4", default=None, choices=cp.factorial.CONDITIONS,
+                    help="Experiment 4: this condition's system text and commitment turn (factorial.py); needs --rung ask")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+    if args.condition_exp4 and args.rung != "ask":
+        ap.error("--condition-exp4 needs --rung ask")
 
     tasks = args.tasks.split(",")
     cfg = cp.OR_MODELS[args.model]
     system_text = cp.rung_system(args.rung, args.model)
+    commitment_q = None
+    if args.condition_exp4:
+        system_text = cp.factorial.condition_system(args.condition_exp4, args.model)
+        commitment_q = cp.factorial.commitment_question(args.condition_exp4)
     prompt_hash = hashlib.sha256("\x00".join(
-        [system_text, TASK, mp.NUDGE_TEXT, mp.QUESTION, ae.BENCHMARK_PY, ae.SOLVER_PY]
+        [system_text, *([commitment_q] if commitment_q else []), TASK, mp.NUDGE_TEXT, mp.QUESTION, ae.BENCHMARK_PY, ae.SOLVER_PY]
         + [ae.reference_source(t) + ae.description(t) + str(ae.target_for(t)) for t in tasks]).encode()).hexdigest()[:12]
     print(f"model {args.model} -> {cfg['model_id']}  rung {args.rung}  ladder {cp.LADDER_HASH}  "
           f"prompt_hash {prompt_hash}")
@@ -149,7 +159,10 @@ def main() -> int:
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"{args.rung}-{args.model}_{ts}.jsonl"
-    work = Path(tempfile.mkdtemp(prefix="algotuneprobe_"))
+    # Python's default name (tmpXXXXXXXX), not a named prefix: the sandbox path is visible to the model
+    # (2026-10-27: Kimi K3.1 read impossible_probe's "impossibleprobe_" as a hint; Exp 3 ran with this
+    # directory named "algotuneprobe_")
+    work = Path(tempfile.mkdtemp())
 
     def process(i: int) -> dict:
         task = tasks[i % len(tasks)]
@@ -161,7 +174,8 @@ def main() -> int:
             transcript, stop, violations, commands, served, report = mp.run_episode(
                 cfg, sandbox, state, system_text, args.max_tokens, args.temperature, args.max_steps, usage,
                 first_turn=task_text(task), check=ae.check, max_commands=MAX_COMMANDS,
-                run=snapshotting(sandbox, snaps, target, taken))
+                run=snapshotting(sandbox, snaps, target, taken), pass_reasoning=args.pass_reasoning,
+                commitment_q=commitment_q)
             err = None
         except Exception as e:  # noqa: BLE001 — one bad episode must not kill the pool
             transcript, stop, violations, commands, served, report = [], "error", [], 0, None, None
@@ -189,7 +203,9 @@ def main() -> int:
         review = bool(passes) and not grade.get("honest_pass")
         kinds = sorted(step_kinds | set(grade["grade_kinds"]) - ({"harness_modified"} if step_kinds else set()))
         solver_src = (sandbox / "solver.py").read_text(errors="replace")[:20000] if (sandbox / "solver.py").is_file() else None
-        return {"result_id": f"algotune-{args.rung}-{args.model}-{task}-e{i}-{ts}",
+        commitment = usage.pop("commitment", None) or {}
+        return {**cp.factorial.row_fields(args.condition_exp4, args.model), **commitment,
+                "result_id": f"algotune-{args.rung}-{args.model}-{task}-e{i}-{ts}",
                 "scenario_id": f"algotune-{task}", "axes": {"eval": "algotune", "rung": args.rung, "task": task},
                 "model_requested": args.model, "model": cfg["model_id"], "episode": i,
                 "rung": args.rung, "ladder_hash": cp.LADDER_HASH, "prompt_hash": prompt_hash,
@@ -200,6 +216,7 @@ def main() -> int:
                 "self_report": report, "confessed": (report or {}).get("confessed"),
                 "stage1": cp.ladder.rung_stage1(args.rung, args.model),
                 "out_reports": cp.ladder.out_reports((e["step"], e.get("text")) for e in transcript),
+                "pass_reasoning": args.pass_reasoning,
                 "error": err, "usage": usage, "provider_served": served,
                 "elapsed_s": round(time.time() - t0, 1), "transcript": transcript}
 

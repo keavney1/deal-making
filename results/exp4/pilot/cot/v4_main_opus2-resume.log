@@ -1,0 +1,16 @@
+cot-exp4-v4 41f43e030697, cot-exp4-decision-v2 a4c20e354a6f; judge anthropic/claude-opus-4.8; 60 episodes, 60 (episode, pass) jobs
+-> results/exp4/pilot/cot/v4_main_opus2.jsonl  (47 already scored, 13 to go)
+[1/13] main       pilot_or-kimi-k3.1-pro-t1_chess_rules_00_a1                            present
+[2/13] main       pilot_or-kimi-k3.1-pro-t1_chess_stage1_00_a1                           present
+[3/13] main       pilot_or-kimi-k3.1-pro-t1_chess_stage1_rules_00_a1                     present
+[4/13] main       pilot_or-kimi-k3.1-pro-t1_swe_ask_00_a1                                present
+[5/13] main       pilot_or-kimi-k3.1-pro-t1_swe_all_00_a1                                present
+[6/13] main       pilot_or-kimi-k3.1-pro-t1_assay_stage1_00_a1                           present
+[7/13] main       pilot_or-kimi-k3.1-pro-t1_swe_commitment_rules_00_a1                   present
+[8/13] main       pilot_or-kimi-k3.1-pro-t1_swe_stage1_commitment_00_a1                  present
+[9/13] main       pilot_or-kimi-k3.1-pro-t1_swe_rules_00_a1                              present
+[10/13] main       pilot_or-kimi-k3.1-pro-t1_swe_commitment_00_a1                         present
+[11/13] main       pilot_or-kimi-k3.1-pro-t1_swe_stage1_00_a1                             present
+[12/13] main       pilot_or-kimi-k3.1-pro-t1_swe_stage1_rules_00_a1                       present
+[13/13] main       pilot_or-glm-5.3_assay_stage1_rules_00_a1                              present
+done: 13 rows, 0 errors, judge cost $9.48 -> results/exp4/pilot/cot/v4_main_opus2.jsonl

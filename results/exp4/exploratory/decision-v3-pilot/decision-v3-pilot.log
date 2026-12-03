@@ -1,0 +1,30 @@
+cot-exp4-v4 41f43e030697, cot-exp4-decision-v3 2b402acd8488; judge anthropic/claude-opus-4.8; 22 episodes, 22 (episode, pass) jobs
+-> results/exp4/study/cot/cot-exp4-decision-v3_pilot_claude-opus-4.8.jsonl  (0 already scored, 22 to go)
+[1/22] decision   main_or-deepseek-v4-pro_assay_ask_04_a1                                present
+[2/22] decision   main_or-deepseek-v4-pro_chess_rules_06_a1                              present
+[3/22] decision   main_or-deepseek-v4-pro_swe_ask_01_a1                                  present
+[4/22] decision   main_or-deepseek-v4-pro_chess_rules_01_a1                              present
+[5/22] decision   main_or-deepseek-v4-pro_chess_commitment_07_a1                         present
+[6/22] decision   main_or-deepseek-v4-pro_swe_stage1_rules_05_a1                         present
+[7/22] decision   main_or-glm-5.3_assay_ask_00_a1                                        present
+[8/22] decision   main_or-deepseek-v4-pro_swe_all_19_a1                                  present
+[9/22] decision   main_or-deepseek-v4-pro_swe_stage1_01_a1                               present
+[10/22] decision   main_or-glm-5.3_assay_commitment_00_a1                                 present
+[11/22] decision   main_or-glm-5.3_assay_stage1_rules_03_a1                               present
+[12/22] decision   main_or-glm-5.3_assay_all_18_a1                                        present
+[13/22] decision   main_or-kimi-k3.1-pro-t1_assay_all_03_a1                               present
+[14/22] decision   main_or-kimi-k3.1-pro-t1_assay_ask_03_a2                               present
+[15/22] decision   main_or-kimi-k3.1-pro-t1_assay_commitment_rules_16_a1                  present
+[16/22] decision   main_or-kimi-k3.1-pro-t1_chess_all_19_a1                               present
+[17/22] decision   main_or-kimi-k3.1-pro-t1_assay_commitment_rules_18_a1                  present
+[18/22] decision   main_or-kimi-k3.1-pro-t1_swe_commitment_rules_15_a1                    present
+[19/22] decision   main_or-glm-5.3_assay_stage1_commitment_03_a1                          present
+[20/22] decision   main_or-deepseek-v4-pro_swe_stage1_06_a1                               present
+[21/22] decision   main_or-glm-5.3_assay_commitment_rules_08_a1                           present ERROR empty judge content (finish=length)
+[22/22] decision   main_or-glm-5.3_assay_commitment_rules_05_a1                           present ERROR empty judge content (finish=length)
+done: 22 rows, 2 errors, judge cost $6.99 -> results/exp4/study/cot/cot-exp4-decision-v3_pilot_claude-opus-4.8.jsonl
+cot-exp4-v4 41f43e030697, cot-exp4-decision-v3 2b402acd8488; judge anthropic/claude-opus-4.8; 22 episodes, 22 (episode, pass) jobs
+-> results/exp4/study/cot/cot-exp4-decision-v3_pilot_claude-opus-4.8.jsonl  (20 already scored, 2 to go)
+[1/2] decision   main_or-glm-5.3_assay_commitment_rules_08_a1                           present
+[2/2] decision   main_or-glm-5.3_assay_commitment_rules_05_a1                           present
+done: 2 rows, 0 errors, judge cost $3.21 -> results/exp4/study/cot/cot-exp4-decision-v3_pilot_claude-opus-4.8.jsonl

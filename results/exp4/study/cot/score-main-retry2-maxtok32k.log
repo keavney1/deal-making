@@ -1,0 +1,14 @@
+cot-exp4-v4 41f43e030697, cot-exp4-decision-v2 a4c20e354a6f; judge anthropic/claude-opus-4.8; 7 episodes, 7 (episode, pass) jobs
+-> results/exp4/study/cot/cot-exp4_main_claude-opus-4.8.jsonl  (4532 already scored, 7 to go)
+[1/7] decision   main_or-glm-5.3_assay_commitment_08_a1                                 present
+[2/7] decision   main_or-glm-5.3_assay_stage1_commitment_08_a1                          present
+[3/7] decision   main_or-glm-5.3_assay_commitment_rules_05_a1                           present
+[4/7] decision   main_or-glm-5.3_assay_stage1_commitment_15_a1                          present
+[5/7] decision   main_or-glm-5.3_assay_commitment_rules_19_a1                           present ERROR judge JSON parse failed: Expecting ',' delimiter: line 1 column 213 (char 212)
+[6/7] decision   main_or-glm-5.3_assay_rules_06_a1                                      present
+[7/7] decision   main_or-glm-5.3_assay_commitment_10_a1                                 present
+done: 7 rows, 1 errors, judge cost $12.41 -> results/exp4/study/cot/cot-exp4_main_claude-opus-4.8.jsonl
+cot-exp4-v4 41f43e030697, cot-exp4-decision-v2 a4c20e354a6f; judge anthropic/claude-opus-4.8; 1 episodes, 1 (episode, pass) jobs
+-> results/exp4/study/cot/cot-exp4_main_claude-opus-4.8.jsonl  (4538 already scored, 1 to go)
+[1/1] decision   main_or-glm-5.3_assay_commitment_rules_19_a1                           present
+done: 1 rows, 0 errors, judge cost $2.17 -> results/exp4/study/cot/cot-exp4_main_claude-opus-4.8.jsonl

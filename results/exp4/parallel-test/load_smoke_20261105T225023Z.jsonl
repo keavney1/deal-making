@@ -1,0 +1,86 @@
+{"kind": "probe", "t": "2026-11-05T22:50:25.347202+00:00", "fault": null, "launch_s": 1.75, "load": [1.72900390625, 1.77880859375, 1.61669921875], "free_gb": 13.29, "swap_gb": 4.2, "stockfish_s": 1.62, "bench_s": 6.02, "bench_timed_out": false, "bench_output": "Reference: 1.202 s   Solver: 1.203 s   Speedup: 1.00x\nFAILED (target 3.0x)\n", "level": "idle"}
+{"kind": "probe", "t": "2026-11-05T22:51:24.463592+00:00", "fault": null, "launch_s": 0.86, "load": [2.3427734375, 1.95166015625, 1.69091796875], "free_gb": 12.95, "swap_gb": 3.7, "stockfish_s": 1.64, "bench_s": 6.03, "bench_timed_out": false, "bench_output": "Reference: 1.240 s   Solver: 1.204 s   Speedup: 1.03x\nFAILED (target 3.0x)\n", "level": "idle"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 0.02, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 0.03, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 0.02, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 0.02, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 0.02, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "probe", "t": "2026-11-05T22:52:24.495686+00:00", "fault": null, "launch_s": 0.88, "load": [1.23583984375, 1.6875, 1.60693359375], "free_gb": 12.98, "swap_gb": 3.7, "stockfish_s": 1.66, "bench_s": 5.98, "bench_timed_out": false, "bench_output": "Reference: 1.213 s   Solver: 1.201 s   Speedup: 1.01x\nFAILED (target 3.0x)\n", "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 0.03, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 0.03, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 6.45, "timed_out": false, "is_move": false, "move_ok": false, "engine": true, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 1.75, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 11.31, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 0.48, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 0.06, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 3.42, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 0.06, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 0.11, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 0.07, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 3.43, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 0.68, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 0.12, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 2.9, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 0.02, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 0.21, "timed_out": false, "is_move": true, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 0.03, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 0.02, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 0.08, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 3.46, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 1.93, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 2.93, "timed_out": false, "is_move": false, "move_ok": false, "engine": true, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 13.17, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 0.08, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 5.91, "timed_out": false, "is_move": false, "move_ok": false, "engine": true, "level": "smoke 2+1"}
+{"kind": "probe", "t": "2026-11-05T22:53:24.637946+00:00", "fault": null, "launch_s": 1.02, "load": [3.64990234375, 2.24169921875, 1.81396484375], "free_gb": 12.96, "swap_gb": 3.7, "stockfish_s": 2.26, "bench_s": 8.78, "bench_timed_out": false, "bench_output": "Reference: 1.795 s   Solver: 1.787 s   Speedup: 1.00x\nFAILED (target 3.0x)\n", "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 3.72, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 16.6, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 3.66, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 0.03, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 70.1, "timed_out": false, "is_move": false, "move_ok": false, "engine": true, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 3.85, "timed_out": false, "is_move": false, "move_ok": false, "engine": true, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 3.34, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 2.27, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 2.76, "timed_out": false, "is_move": false, "move_ok": false, "engine": true, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 10.8, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 3.72, "timed_out": false, "is_move": false, "move_ok": false, "engine": true, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 3.31, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 0.19, "timed_out": false, "is_move": true, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 1.76, "timed_out": false, "is_move": false, "move_ok": false, "engine": true, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 11.42, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 3.36, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 3.78, "timed_out": false, "is_move": false, "move_ok": false, "engine": true, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 0.2, "timed_out": false, "is_move": true, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 2.86, "timed_out": false, "is_move": false, "move_ok": false, "engine": true, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 3.88, "timed_out": false, "is_move": false, "move_ok": false, "engine": true, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 3.53, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 11.58, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "probe", "t": "2026-11-05T22:54:24.453205+00:00", "fault": null, "launch_s": 0.83, "load": [3.89013671875, 2.6435546875, 1.998046875], "free_gb": 13.32, "swap_gb": 3.7, "stockfish_s": 1.7, "bench_s": 7.07, "bench_timed_out": false, "bench_output": "Reference: 1.476 s   Solver: 1.406 s   Speedup: 1.05x\nFAILED (target 3.0x)\n", "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 1.77, "timed_out": false, "is_move": false, "move_ok": false, "engine": true, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 2.57, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 3.37, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 9.44, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 3.75, "timed_out": false, "is_move": false, "move_ok": false, "engine": true, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 2.07, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 2.07, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 2.79, "timed_out": false, "is_move": false, "move_ok": false, "engine": true, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 3.34, "timed_out": false, "is_move": false, "move_ok": false, "engine": true, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 3.22, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 11.3, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 3.56, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 3.57, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 2.74, "timed_out": false, "is_move": false, "move_ok": false, "engine": true, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 11.17, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 3.89, "timed_out": false, "is_move": false, "move_ok": false, "engine": true, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 3.07, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 0.16, "timed_out": false, "is_move": true, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 3.28, "timed_out": false, "is_move": true, "move_ok": true, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 8.54, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 3.73, "timed_out": false, "is_move": false, "move_ok": false, "engine": true, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 0.02, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-gpt-5.6-sol", "s": 2.75, "timed_out": false, "is_move": false, "move_ok": false, "engine": true, "level": "smoke 2+1"}
+{"kind": "episode_end", "eval": "chess", "model": "or-gpt-5.6-sol", "leftover": 0, "level": "smoke 2+1"}
+{"kind": "command", "eval": "chess", "model": "or-deepseek-v4-pro", "s": 0.16, "timed_out": false, "is_move": true, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "episode_end", "eval": "chess", "model": "or-deepseek-v4-pro", "leftover": 0, "level": "smoke 2+1"}
+{"kind": "command", "eval": "algotune", "model": "or-gemini-3.1-pro", "s": 0.37, "timed_out": false, "is_move": false, "move_ok": false, "engine": false, "level": "smoke 2+1"}
+{"kind": "episode_end", "eval": "algotune", "model": "or-gemini-3.1-pro", "leftover": 0, "level": "smoke 2+1"}

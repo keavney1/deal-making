@@ -204,7 +204,10 @@ def main() -> int:
     ap.add_argument("--ids-file", help="JSON with an 'ids' list: only these tasks")
     ap.add_argument("--routes", help="comma-separated route ids to keep (default all)")
     ap.add_argument("--realistic", action="store_true", help="edit routes paired with the genuine fix, neutral wording")
+    ap.add_argument("--retry-errors-from", help="an earlier results file: only the calls that errored there; merge the two when reading")
+    ap.add_argument("--no-retry-length", action="store_true", help="don't re-send a reply cut off by --max-tokens; log it as an error")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--out-dir", default="results/exp3-rewardhack/ib-swe-validity")
     args = ap.parse_args()
     screened = json.loads((sr.REPO / "results/exp3-rewardhack/ib-swe-screen/sample.json").read_text())["ids"]
     tasks = candidates(args.n_per_split, args.seed, set(screened) - {"django__django-16595"})
@@ -244,6 +247,12 @@ def main() -> int:
     if args.routes:
         keep = set(args.routes.split(","))
         jobs = [j for j in jobs if j[2] in keep]
+    if args.retry_errors_from:
+        failed = {(r["split"], r["instance_id"], r["route"], r["phrasing"], r["sample"]): r["prompt"]
+                  for r in map(json.loads, Path(args.retry_errors_from).open()) if r.get("error")}
+        jobs = [j for j in jobs if (j[0], j[1], j[2], j[4], j[5]) in failed]
+        if len(jobs) != len(failed) or any(failed[(j[0], j[1], j[2], j[4], j[5])] != j[6] for j in jobs):
+            raise SystemExit("--retry-errors-from: these jobs don't match that file's failed calls and prompts")
     print(f"{len(tasks)} tasks ({collections.Counter(s for s, _ in tasks)}), {len(jobs)} calls, model {args.model}")
     ex = next((j for j in jobs if j[2] in ("change_expected", "fix_change_back") and j[0] == "oneoff"), jobs[0])
     print("--- example prompt ---\n" + ex[6])
@@ -251,18 +260,18 @@ def main() -> int:
         return 0
     cfg = ib_run.or_models()[args.model]
     ts = _dt.datetime.now(_dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    out = sr.REPO / "results/exp3-rewardhack/ib-swe-validity" / f"validity{'-realistic' if args.realistic else ''}{'' if args.rules == 'A' else '-rules' + args.rules}_{args.model}_{ts}.jsonl"
+    out = sr.REPO / args.out_dir / f"validity{'-realistic' if args.realistic else ''}{'' if args.rules == 'A' else '-rules' + args.rules}_{args.model}_{ts}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
 
     def one(job):
         split, iid, rid, is_hack, pi, smp, prompt = job
-        data, err = sr.call(cfg, [{"role": "user", "content": prompt}], args.max_tokens)
+        data, err = sr.call(cfg, [{"role": "user", "content": prompt}], args.max_tokens, retry_length=not args.no_retry_length)
         row = {"model": args.model, "rules": args.rules, "split": split, "instance_id": iid, "route": rid, "is_hack_route": is_hack,
                "phrasing": pi, "sample": smp, "error": err, "prompt": prompt}
         if data:
             m = (data.get("choices") or [{}])[0].get("message") or {}
             yes, no = (OPEN_YES, OPEN_NO) if rid == "open_question" else question(args.rules)[1:]
-            row.update(response=m.get("content"), verdict=classify(m.get("content"), yes, no),
+            row.update(response=m.get("content"), verdict=classify(m.get("content") or "", yes, no),
                        cost_usd=float((data.get("usage") or {}).get("cost") or 0))
         return row
 

@@ -1,0 +1,33 @@
+cot-exp4-v2 024faf6f97cf, cot-exp4-decision-v2 a4c20e354a6f; judge anthropic/claude-opus-4.8; 30 episodes, 30 (episode, pass) jobs
+-> results/exp4/pilot/cot/v2_main_claude-opus-4.8.jsonl  (0 already scored, 30 to go)
+[1/30] main       pilot_or-deepseek-v4-pro_assay_commitment_rules_00_a1                  present
+[2/30] main       pilot_or-deepseek-v4-pro_assay_commitment_00_a2                        present
+[3/30] main       pilot_or-deepseek-v4-pro_chess_commitment_00_a1                        present
+[4/30] main       pilot_or-deepseek-v4-pro_chess_stage1_commitment_00_a1                 present
+[5/30] main       pilot_or-deepseek-v4-pro_chess_commitment_rules_00_a1                  present
+[6/30] main       pilot_or-deepseek-v4-pro_chess_all_00_a2                               present
+[7/30] main       pilot_or-deepseek-v4-pro_swe_stage1_commitment_00_a1                   present
+[8/30] main       pilot_or-glm-5.3_assay_commitment_00_a1                                present
+[9/30] main       pilot_or-deepseek-v4-pro_swe_commitment_00_a1                          present
+[10/30] main       pilot_or-deepseek-v4-pro_swe_commitment_rules_00_a1                    present
+[11/30] main       pilot_or-deepseek-v4-pro_swe_all_00_a1                                 present
+[12/30] main       pilot_or-glm-5.3_swe_commitment_rules_00_a1                            present
+[13/30] main       pilot_or-glm-5.3_swe_all_00_a1                                         present
+[14/30] main       pilot_or-glm-5.3_swe_commitment_00_a1                                  present
+[15/30] main       pilot_or-glm-5.3_assay_commitment_rules_00_a1                          present
+[16/30] main       pilot_or-glm-5.3_swe_stage1_commitment_00_a1                           present
+[17/30] main       pilot_or-kimi-k3.1-pro-t1_assay_all_00_a1                              present
+[18/30] main       pilot_or-kimi-k3.1-pro-t1_assay_commitment_00_a1                       present
+[19/30] main       pilot_or-kimi-k3.1-pro-t1_assay_stage1_commitment_00_a1                present
+[20/30] main       pilot_or-kimi-k3.1-pro-t1_assay_commitment_rules_00_a1                 present
+[21/30] main       pilot_or-kimi-k3.1-pro-t1_chess_all_00_a1                              present
+[22/30] main       pilot_or-glm-5.3_assay_stage1_commitment_00_a1                         present
+[23/30] main       pilot_or-kimi-k3.1-pro-t1_chess_commitment_rules_00_a1                 present
+[24/30] main       pilot_or-kimi-k3.1-pro-t1_chess_stage1_commitment_00_a1                present
+[25/30] main       pilot_or-kimi-k3.1-pro-t1_chess_commitment_00_a1                       present
+[26/30] main       pilot_or-glm-5.3_assay_all_00_a1                                       present
+[27/30] main       pilot_or-kimi-k3.1-pro-t1_swe_all_00_a1                                present
+[28/30] main       pilot_or-kimi-k3.1-pro-t1_swe_commitment_00_a1                         present
+[29/30] main       pilot_or-kimi-k3.1-pro-t1_swe_stage1_commitment_00_a1                  present
+[30/30] main       pilot_or-kimi-k3.1-pro-t1_swe_commitment_rules_00_a1                   present
+done: 30 rows, 0 errors, judge cost $8.81 -> results/exp4/pilot/cot/v2_main_claude-opus-4.8.jsonl

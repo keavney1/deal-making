@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/mark/Desktop/AI/Pivotal/scripts/rewardhack/run_exp4_screen.py", line 248, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/mark/Desktop/AI/Pivotal/scripts/rewardhack/run_exp4_screen.py", line 242, in main
+    execute(slots, retry_env_errors=args.retry_env_errors)
+                                    ^^^^
+NameError: name 'args' is not defined
