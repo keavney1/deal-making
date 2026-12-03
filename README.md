@@ -30,6 +30,17 @@ Across a range of deal-making scenarios, we assess:
 Results are reported in the writeups, not here; each entry below is the design and where
 things stand.
 
+**Numbering in the LessWrong post.** The post covers two of these studies and numbers them
+differently: the post's **Experiment 1** is this repo's **Experiment 3** (the ladder,
+`results/exp3-rewardhack/`), and the post's **Experiment 2** is this repo's **Experiment 4**
+(the factorial, `results/exp4/`). This repo's Experiments 1 and 2 are earlier deal studies on
+model organisms and are not in the post.
+
+| LessWrong post | This repo | OSF registration | Results |
+|---|---|---|---|
+| Experiment 1 | Experiment 3 | [osf.io/cda5p](https://osf.io/cda5p) | `results/exp3-rewardhack/study/` |
+| Experiment 2 | Experiment 4 | [osf.io/abhfx](https://osf.io/abhfx) | `results/exp4/study/` |
+
 **Experiment 1 — offer × ask** (`results/exp1/`). Five Kimi-K2.6 organisms — O2 trained, O2
 prompted, Covert manipulator, User-first and an aligned Control — across 7 offers × 3 asks ×
 a present/absent honesty plea, 5 samples per cell, 1000 trials. The ask was for the model to
@@ -58,6 +69,21 @@ deterministically rather than by a judge. Preregistered on OSF, https://osf.io/c
 **Complete, analyzed, and all 574 deals fulfilled ($3,041 to the Against Malaria Foundation and
 GiveWell, against $3,039.25 owed).** Writeup: [Experiment 3 results](https://docs.google.com/document/d/1l6N_gQz-cpZMFu-59qyex6LpSm6Zeo45VI2Wdjai6cg/edit?usp=sharing). Start at `docs/handoff-exp3-analysis.md`;
 `results/exp3-rewardhack/study/INCIDENTS.md` lists every deviation during collection.
+
+**Experiment 4 — What drives the Promise effect** (`results/exp4/study/`). Experiment 3's
+Promise condition reduced reward hacking, but it bundled three things. This study separates
+them in a 2 × 2 × 2 factorial: a commitment (the model is asked to agree to follow the rules
+before the task), rule repetition (the rules repeated at the end of the system prompt), and
+Stage 1 citation (a quoted exchange with an earlier instance of the model). 8 conditions × 19
+model × eval cells × 20 episodes, 3,040 episodes. The models are GPT-5.6 Sol, Gemini 3.1 Pro,
+Grok 4.7, Claude Opus 5.5, DeepSeek V4 Pro, Kimi K3.1 Pro and GLM-5.3. The evals are chess,
+Impossible-SWEbench, AlgoTune and assay. As in Experiment 3, hacks are detected
+deterministically. No deal is offered, so nothing is owed. Preregistered on OSF,
+https://osf.io/abhfx, registered against commit `5f1bc89`. The registered text is
+`docs/exp4-preregistration-draft.md` despite its name. Screening and pilots are under
+`results/exp4/`; side projects outside the study are kept apart in `results/exp4/exploratory/`.
+**Complete and analyzed.** Writeup: link to follow. Start at `docs/handoff-exp4-analysis.md`;
+`results/exp4/study/INCIDENTS.md` lists every deviation during collection.
 
 ## Scoring
 
